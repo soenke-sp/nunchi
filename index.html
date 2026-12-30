@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8303c">
+<title>Nunchi: learn Python and ML</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A step-by-step Python and machine learning course set in a Korean café.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8303c'/%3E%3Cpath d='M7 11h14v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM21 13h2a3 3 0 0 1 0 6h-2' fill='%23fff' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Jua&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1312);--ink:light-dark(#241816,#f7edeb);--mute:light-dark(#6f5854,#c0a9a4);--soft:light-dark(#f8eae8,#2d201e);--line:light-dark(#e6d0cc,#4a3632);--red:#c8303c;--redtext:light-dark(#b32430,#ff9da3);--gelb:#ffc53d;--ok:light-dark(#17683a,#86dba8);--okbg:light-dark(#e2f4e8,#193324);--nobg:light-dark(#fde4e2,#43201f);--code:#241816;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;--kopf:Jua,Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--kopf);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,11vw,56px);line-height:1}h2{font-size:27px}h3{font-size:20px}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}li{margin:3px 0}a{color:var(--redtext)}
+code{font-family:var(--mono);font-size:.9em;background:var(--soft);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.weg{max-width:720px;margin:auto;padding:0 18px}
+button,.knopf{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--soft);color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.haupt{background:var(--red);color:#fff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #f08a24;outline-offset:2px}
+textarea,input,select{font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink)}
+.klein{font-size:15px;color:var(--mute)}.reihe{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Kopf */
+.markise{height:calc(74px + env(safe-area-inset-top));background:repeating-linear-gradient(90deg,#c8303c 0 40px,#ffc53d 40px 80px,#2f8f6b 80px 120px,#fff 120px 160px,#2b5fb3 160px 200px,#f3a6b4 200px 240px);-webkit-mask:radial-gradient(circle at 20px calc(100% - 20px),#000 20px,#0000 20.5px) 0 0/40px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 20px) no-repeat;mask:radial-gradient(circle at 20px calc(100% - 20px),#000 20px,#0000 20.5px) 0 0/40px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 20px) no-repeat}
+.start{background:var(--soft);padding-bottom:28px;margin-bottom:28px}.start .weg{padding-top:22px}
+.start p{max-width:44ch;margin:10px 0 18px}
+.weiterkarte{width:100%;min-height:72px;justify-content:space-between;text-align:left;padding:12px 18px;font-size:18px}
+.weiterkarte small{display:block;font-weight:400;font-size:15px}
+.weiterkarte svg{flex:none;width:26px}
+
+/* Koreanisch */
+[lang=ko]{word-break:keep-all;line-break:strict}i[lang=ko]{font-style:normal;font-size:.92em;color:var(--redtext);white-space:nowrap}
+.kr{border-color:light-dark(#9dbde8,#3c5a86);background:light-dark(#eef4fd,#1b2636)}.tief p[lang=ko]{border-top:1px solid var(--line);padding-top:12px}
+/* Belohnung */
+.heute{border:2px solid var(--ink);border-radius:14px;padding:16px;margin:0 0 34px;background:var(--bg)}.heute h2{font-size:23px}
+.heute ul{list-style:none;padding:0;margin:10px 0 14px}.heute li{display:flex;gap:10px;align-items:center;margin:7px 0}.heute li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--mute)}.heute li.ja::before{border-color:#2f8f6b;background:#2f8f6b linear-gradient(#fff,#fff) no-repeat 5px 11px/6px 3px;content:"✓";color:#fff;font:700 15px/20px Figtree,sans-serif;text-align:center;background:#2f8f6b}
+.karte10{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 12px}.karte10 i{aspect-ratio:1;max-height:58px;width:100%;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font:400 17px var(--kopf);color:var(--mute);max-width:58px;margin:auto}
+.karte10 i.da{border:3px solid #c8303c;color:#c8303c;transform:rotate(-12deg);font-size:18px}:root[data-theme=dark] .karte10 i.da{color:#ff9da3}.karte10 i.da:nth-child(even){transform:rotate(9deg)}.karte10 i.neu{animation:stempel .5s cubic-bezier(.2,1.6,.4,1)}@keyframes stempel{from{transform:scale(2.6) rotate(20deg);opacity:0}}
+.stufe{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0}.stufe b{display:block;height:100%;background:#ffc53d}
+.tablett{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.tablett div{background:var(--soft);border-radius:12px;padding:10px 4px;text-align:center;font-size:14px;line-height:1.3}.tablett svg{width:64px;height:64px;display:block;margin:0 auto 4px}.tablett .zu{color:var(--mute);background:none;border:2px dashed var(--line)}.tablett .zu svg{opacity:.13;filter:grayscale(1)}
+.blase{position:fixed;z-index:9;left:50%;top:calc(92px + env(safe-area-inset-top));transform:translateX(-50%);background:#241816;color:#fff;border-radius:24px;padding:10px 20px;font:400 19px var(--kopf);white-space:nowrap;pointer-events:none;animation:blase 1.9s ease both}.blase b{color:#ffc53d;font-weight:400}@keyframes blase{0%{opacity:0;transform:translate(-50%,16px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1.06)}20%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-14px)}}
+.konf{position:fixed;z-index:8;pointer-events:none;width:9px;height:15px;top:45%;left:50%;border-radius:2px;animation:konf 1.3s cubic-bezier(.15,.7,.5,1) both}@keyframes konf{to{transform:translate(var(--x),var(--y)) rotate(var(--d));opacity:0}}
+.fund{position:fixed;z-index:10;inset:0;background:#241816cc;display:grid;place-items:center;padding:20px}.fund>div{background:var(--bg);border-radius:18px;padding:26px 22px;text-align:center;width:100%;max-width:340px;animation:auf .45s cubic-bezier(.2,1.5,.4,1)}.fund svg{width:140px;height:140px}.fund h2{margin:8px 0 2px}.fund button{width:100%;margin-top:14px}@keyframes auf{from{transform:scale(.6);opacity:0}}
+
+/* Regal */
+.regal{display:block;width:100%;text-align:left;background:none;padding:0;margin:0 0 34px;min-height:0;border-radius:4px}
+.regal .txt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.regal .txt span{flex:none;font-weight:400}
+.tassen{display:flex;align-items:flex-end;border-bottom:8px solid light-dark(#5b3a30,#8a5c4e);padding:0 4px}
+.tassen svg{flex:1;max-width:44px;height:auto;overflow:visible;color:light-dark(#a98d87,#7d645e);fill:none;stroke:currentColor;stroke-width:2}
+.tassen svg.voll{color:var(--red);fill:var(--red)}.tassen svg.jetzt{color:var(--ink)}
+.tassen .dampf{display:none}.tassen .jetzt .dampf{display:block;fill:none;animation:dampf 2.4s ease-in-out infinite}
+@keyframes dampf{50%{transform:translateY(-3px);opacity:.4}}
+.teilname{font-weight:600;margin:0 0 2px}.tassen+.teilname{margin-top:20px}
+.plan{list-style:none;padding:0;margin:0 0 30px}.plan li{display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--line);margin:0}
+.plan b{flex:none;width:28px;font:400 20px/1.3 var(--kopf);color:var(--redtext)}
+.teil{margin:26px 0 8px}
+
+/* Navigation */
+.tabs{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{flex:1;max-width:170px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;position:relative}
+.tabs a[aria-current]{color:var(--redtext)}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs i{position:absolute;top:5px;left:calc(50% + 7px);background:var(--red);color:#fff;border-radius:9px;min-width:18px;padding:0 5px;font:700 12px/18px Figtree,sans-serif;text-align:center}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.seite{padding-top:calc(26px + env(safe-area-inset-top))}.seite h1{font-size:36px;margin-bottom:12px}.seite h2{margin:34px 0 10px}
+
+/* Schritt */
+.leiste{position:sticky;top:0;z-index:4;background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}
+.leiste .weg{display:flex;align-items:center;gap:8px;min-height:52px}
+.leiste a{color:#fff;display:grid;place-items:center;width:44px;height:44px;margin-left:-12px}.leiste a svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.leiste b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.punkte{display:flex;gap:3px;padding:0 18px 8px;max-width:720px;margin:auto}
+.punkte a{flex:1;width:auto;height:18px;margin:0;display:flex;align-items:center}.punkte a::before{content:"";width:100%;height:5px;border-radius:3px;background:#ffffff55}
+.punkte a.voll::before{background:#fff}.punkte a[aria-current]::before{background:var(--gelb);height:9px}
+article.weg{padding-top:26px}article h2{margin-bottom:14px}
+.fuss{position:fixed;z-index:4;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.fuss .weg{display:flex;gap:10px;padding-top:9px;padding-bottom:9px}.fuss .haupt,.fuss .spring{flex:1}
+@media(max-width:800px){body.tippt .fuss,body.tippt .tabs{display:none}}
+.zeig,.lies{background:var(--code);color:#fbefec;border-radius:10px;padding:14px;margin:0 0 16px;overflow-x:auto;font:15px/1.6 var(--mono);white-space:pre}
+.tief{border:1px solid var(--line);border-radius:10px;margin:16px 0;padding:0 14px}.tief summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:46px}.tief[open]{padding-bottom:2px}
+
+/* Editor */
+.editor{margin:0 0 16px;border-radius:12px;background:var(--code);color:#fbefec;overflow:clip}
+.tasten{display:none;gap:4px;padding:6px;overflow-x:auto;background:#3a2925;position:sticky;top:calc(78px + env(safe-area-inset-top));z-index:3}
+.editor.offen .tasten{display:flex}@media(hover:hover) and (pointer:fine){.editor.offen .tasten{display:none}}
+.tasten button{flex:1 0 38px;min-height:40px;padding:0 4px;background:#5a433d;color:#fff;font:600 17px var(--mono);border-radius:7px}
+.feld{overflow-x:auto;display:grid;grid-template-columns:auto minmax(0,1fr);-webkit-overflow-scrolling:touch}
+.nr{position:sticky;left:0;z-index:1;background:var(--code);color:#a58b85;padding:14px 8px 14px 10px;text-align:right;font:16px/1.55 var(--mono);white-space:pre;user-select:none;-webkit-user-select:none}
+.nr b{color:#241816;background:#ff9d99;font-weight:400;border-radius:3px}
+.blatt{display:grid;min-width:max-content}
+.blatt pre,.blatt textarea{grid-area:1/1;margin:0;border:0;padding:14px 18px 14px 6px;font:16px/1.55 var(--mono);letter-spacing:0;white-space:pre;tab-size:4;min-height:84px}
+.blatt textarea{width:100%;height:100%;resize:none;overflow:hidden;background:none;color:transparent;caret-color:#ffc53d;outline:0;border-radius:0;-webkit-text-fill-color:transparent}
+.blatt textarea::selection{background:#ffc53d55}.blatt pre{pointer-events:none}.editor.offen{outline:3px solid #f08a24;outline-offset:2px}
+.s-k{color:#ff9d99}.s-t{color:#ffd777}.s-c{color:#b59c96}.s-n{color:#9fd8ff}.s-f{color:#d9bcff}
+.leisten{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#3a2925}
+.leisten button{background:#5a433d;color:#fff;padding:0 14px}.leisten .haupt{background:var(--red)}
+.aus{margin:0 0 16px}.aus:empty{display:none}
+.aus pre{margin:0 0 10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 var(--mono);max-height:420px;overflow-y:auto}
+.aus img{display:block;width:100%;border-radius:10px;margin-bottom:10px;background:#fff}
+.box{border-radius:10px;padding:13px 15px;margin:0 0 12px;background:var(--soft)}.box p:last-child{margin:0}.box.gut{background:var(--okbg)}.box.nein{background:var(--nobg)}
+.box>b:first-child{display:block}.box.gut>b:first-child{color:var(--ok)}.box.nein>b:first-child{color:var(--redtext)}
+.box details{margin-top:8px}.box summary{cursor:pointer;min-height:32px}
+.status{display:flex;align-items:center;gap:10px;color:var(--mute);margin-bottom:10px}.status::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--red);border-right-color:transparent;animation:dreh 1s linear infinite;flex:none}@keyframes dreh{to{transform:rotate(1turn)}}
+
+/* Fragen */
+.wahl{display:grid;gap:10px;margin:0 0 16px}.wahl button{width:100%;justify-content:flex-start;text-align:left;padding:11px 16px;min-height:52px;border:2px solid var(--line);background:var(--bg);font-weight:600;overflow-wrap:anywhere}
+.wahl .mono{font-family:var(--mono);font-size:15px}.wahl .gut{border-color:var(--ok);background:var(--okbg);opacity:1}.wahl .nein{border-color:var(--redtext);background:var(--nobg);opacity:1}
+.zeilen{display:grid;gap:5px;margin:0 0 14px}.zeilen button{display:block;text-align:left;font:15px/1.4 var(--mono);white-space:pre;overflow-x:auto;background:var(--code);color:#fbefec;border-radius:8px;padding:0 12px;min-height:44px;width:100%}
+.zeilen button.gut{background:#17683a}.zeilen button.nein{background:#8d1b1f}
+.ablage{border:2px dashed var(--line);border-radius:12px;padding:8px;min-height:62px}.ablage:empty::before{content:"Tap the first line below";color:var(--mute);padding:8px}
+
+/* Widgets */
+.widget{margin:0 0 18px;background:var(--soft);border-radius:12px;padding:14px}.widget svg{display:block;width:100%;height:auto;max-width:560px;margin:auto}
+.widget text{font:13px Figtree,sans-serif;fill:var(--ink)}
+.saeulen{display:flex;gap:5px;align-items:flex-end;height:170px;margin-bottom:12px}.saeulen button{flex:1;padding:0;min-height:44px;background:light-dark(#e2b5b0,#7a4b46);border-radius:7px 7px 0 0;align-items:flex-end;padding-bottom:6px;font-size:14px}.saeulen button[aria-pressed=true]{background:var(--red);color:#fff}
+.regler{display:grid;gap:2px;margin-top:10px;font-weight:600}.regler input{width:100%;height:44px;accent-color:var(--red)}
+.werte{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0}.werte b{font:400 24px var(--kopf)}
+.lupe{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}.lupe ol{list-style:none;margin:0;padding:10px 0;background:var(--code);color:#fbefec;font:15px/1.6 var(--mono);overflow-x:auto}.lupe li{white-space:pre;padding:0 14px;margin:0;min-width:max-content}.lupe li.da{background:#ffc53d;color:#241816}.lupe li.da *{color:inherit}
+.lupe .unten{padding:12px 14px}.lupe table{border-collapse:collapse;width:100%;margin-bottom:8px}.lupe td{border-top:1px solid var(--line);padding:5px 8px 5px 0;font:15px var(--mono);overflow-wrap:anywhere;vertical-align:top}.lupe td:first-child{width:35%;font-weight:700}.lupe td.neu{background:light-dark(#fff0c2,#5b4715)}.lupe input{width:100%;height:40px;accent-color:var(--red)}.lupe .reihe button{flex:1}
+.woche{display:flex;gap:5px;align-items:flex-end;height:110px;margin:10px 0 4px}.woche div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mute)}.woche i{display:block;background:var(--red);border-radius:4px 4px 0 0;min-height:2px}
+.merk{border-top:1px solid var(--line);padding:12px 0}.merk h3{margin-bottom:4px;font-size:18px}
+input[type=search],textarea.notiz{width:100%;border:2px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--bg)}textarea.notiz{min-height:96px;resize:vertical;display:block;margin:6px 0 10px}
+.zeit td{padding:7px 12px 7px 0;border-top:1px solid var(--line);vertical-align:top}.zeit{width:100%;border-collapse:collapse}.zeit td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tasse" viewBox="0 0 34 40"><path class="dampf" d="M11 13c-3-3 3-4 0-8M18 13c-3-3 3-4 0-8"/><path d="M4 18h20v9a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9z"/><path d="M24 21h2.500a4.500 4.500 0 0 1 0 9H23" fill="none"/><path d="M3 39h23"/></symbol></svg>
+<div id="app"><noscript>This page needs JavaScript.</noscript></div>
+<script type="text/plain" id="helfer">import contextlib
+import io
+import json
+import linecache
+import os
+import reprlib
+import sys
+import traceback
+import types
+import warnings
+
+os.environ["MPLBACKEND"] = "AGG"
+warnings.filterwarnings("ignore", message=".*non-interactive.*")
+DATEI = "your_code.py"
+MAX_SCHRITTE = 400
+
+
+class _Mitschrift:
+    def __init__(self, ziel):
+        self.ziel, self.teile = ziel, []
+
+    def write(self, s):
+        self.teile.append(s)
+        return self.ziel.write(s)
+
+    def flush(self):
+        self.ziel.flush()
+
+    def text(self):
+        return "".join(self.teile)
+
+
+def _kein_input(*_):
+    raise RuntimeError("input() does not work here. Write the value directly into a variable.")
+
+
+def _werte(d):
+    aus = {}
+    for name, wert in d.items():
+        if name.startswith("_") or name == "input":
+            continue
+        if isinstance(wert, (types.ModuleType, types.FunctionType, type)):
+            continue
+        aus[name] = reprlib.repr(wert)
+    return aus
+
+
+def _fehler(e):
+    zeile, tb = None, e.__traceback__
+    while tb and tb.tb_frame.f_code.co_filename != DATEI:
+        tb = tb.tb_next
+    t = tb
+    while t:
+        if t.tb_frame.f_code.co_filename == DATEI:
+            zeile = t.tb_lineno
+        t = t.tb_next
+    if isinstance(e, SyntaxError) and e.filename == DATEI:
+        zeile = e.lineno
+    voll = "".join(traceback.format_exception(type(e), e, tb))
+    return {"typ": type(e).__name__, "text": str(e), "zeile": zeile, "voll": voll}
+
+
+def kurs_lauf(code, test="", spur=False):
+    raum = {"__name__": "__main__", "input": _kein_input}
+    erg = {"ok": True, "schritte": [], "bilder": []}
+    linecache.cache[DATEI] = (len(code), None, [z + "\n" for z in code.split("\n")], DATEI)
+    alt = sys.stdout
+    mit = sys.stdout = _Mitschrift(alt)
+
+    def verfolge(frame, ereignis, arg):
+        if frame.f_code.co_filename != DATEI:
+            return None
+        if ereignis == "line" and len(erg["schritte"]) < MAX_SCHRITTE:
+            erg["schritte"].append({
+                "z": frame.f_lineno,
+                "f": "" if frame.f_code.co_name == "<module>" else frame.f_code.co_name,
+                "v": _werte(frame.f_locals),
+                "a": len(mit.text()),
+            })
+        return verfolge
+
+    try:
+        programm = compile(code, DATEI, "exec")
+        if spur:
+            sys.settrace(verfolge)
+        try:
+            exec(programm, raum)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        erg.update(ok=False, fehler=_fehler(e))
+    finally:
+        sys.stdout = alt
+        alt.flush()
+    aus = mit.text()
+    if spur:
+        erg["aus"] = aus
+        erg["schritte"].append({"z": 0, "f": "", "v": _werte(raum), "a": len(aus)})
+    if "matplotlib.pyplot" in sys.modules:
+        import base64
+        plt = sys.modules["matplotlib.pyplot"]
+        for n in plt.get_fignums():
+            puffer = io.BytesIO()
+            plt.figure(n).savefig(puffer, format="png", dpi=130, bbox_inches="tight")
+            erg["bilder"].append(base64.b64encode(puffer.getvalue()).decode())
+        plt.close("all")
+    if test and erg["ok"]:
+        raum.update(_code=code, _aus=aus)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                exec(test, raum)
+            erg["test"] = True
+        except AssertionError as e:
+            erg.update(test=False, rueckmeldung=str(e) or "The result is not right yet.")
+        except Exception as e:
+            erg.update(test=False, rueckmeldung=f"The check hit an error: {type(e).__name__}: {e}")
+    return json.dumps(erg)
+</script>
+<script type="text/plain" id="arbeiter">
+const CDN='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+let py,lauf,kette=Promise.resolve();
+const say=(t,d)=>postMessage({t,d});
+async function laden(helfer){
+  if(py)return;
+  say('state','Loading Python. The first time takes a moment …');
+  importScripts(CDN+'pyodide.js');
+  const p=await loadPyodide({indexURL:CDN});
+  p.setStdout({batched:s=>say('aus',s)});p.setStderr({batched:s=>say('aus',s)});
+  p.runPython(helfer);lauf=p.globals.get('kurs_lauf');py=p;
+}
+onmessage=({data:d})=>{kette=kette.then(async()=>{
+  try{await laden(d.helfer)}
+  catch(e){say('kaputt','Python could not be loaded. You need internet for the first start. ('+(e.message||e)+')');return}
+  if(d.warm){say('warm');return}
+  try{
+    for(const n in d.dateien)py.FS.writeFile(n,d.dateien[n]);
+    if(/^\s*(import|from)\s/m.test(d.code)){say('state','Loading packages …');await py.loadPackagesFromImports(d.code,{messageCallback(){}})}
+    say('state','Your code is running …');
+  }catch(e){say('kaputt','The packages could not be loaded. Are you online?');return}
+  try{say('fertig',lauf(d.code,d.test||'',!!d.spur))}
+  catch(e){say('kaputt','Python crashed. Please run the code again. ('+String(e.message||e).slice(-200)+')')}
+})};
+</script>
+<script>
+'use strict';
+const KAPITEL=[];
+const PLAN=[
+{teil:'Python craft',ko:'파이썬 기본기',kapitel:[
+[2,'The Menu','Decisions and dictionaries: prices, allergens, happy hour'],
+[3,'When Things Go Wrong','Read error messages, search step by step, handle edge cases'],
+[4,'Orders as Objects','Classes and dataclasses with tables and bills']]},
+{teil:'Working with data',ko:'데이터 다루기',kapitel:[
+[5,'Two Years in One Table','pandas: filter, group, calculate'],
+[6,'Cleaning Up','Closed Mondays, gaps, outliers and a real export'],
+[7,'Seeing Patterns','Charts that answer a question: weekday, season, Schützenfest']]},
+{teil:'Clean code',ko:'깔끔한 코드',kapitel:[
+[8,'Type Hints and mypy','Find mistakes before the code runs, now on your computer'],
+[9,'From Notes to a Project','Modules, tests and Git']]},
+{teil:'Machine learning',ko:'머신러닝',kapitel:[
+[10,'The Yardstick','Baselines and errors in euros'],
+[11,'Linear Regression, Properly','How it learns and what the weights mean'],
+[12,'Building Features','Holidays, weather, Christmas market, Landesgartenschau'],
+[13,'Trees and Forests','Decision trees, random forest, overfitting'],
+[14,'Honest Testing','Split time series correctly, avoid data leakage']]},
+{teil:'Advanced',ko:'심화',kapitel:[
+[15,'Boosting and Tuning','Gradient boosting and systematic search'],
+[16,'How Many Croffles?','Forecast uncertainty and turn it into good order sizes'],
+[17,'Your Weekly Tool','Next week’s forecast at the press of a button'],
+[18,'Final Project','Your own model: explained, tested and checked in daily life']]}];
+
+</script>
+<script>
+KAPITEL.push({
+id:'k1', titel:'The Cash Report', dauer:'about 2 hours, in three parts with a break after each',
+teile:[['Names and numbers','이름과 숫자','k1-pause1'],['Lists and loops','리스트와 반복','k1-pause2'],['Functions','함수','k1-fertig']],
+ziel:'You start with a single number and end with a weekly report and your first small forecast.',
+schritte:[
+{id:'k1-start', art:'code', titel:'Variables are name tags',
+html:`<p>A variable <i lang="ko">변수</i> is a name you stick on a value. The <code>=</code> does not mean “is equal to”. It means “from now on, this name points to this value”. Python works out the right side first, then attaches the name on the left.</p>
+<p><b>Try it:</b> Run the code. Then change the number of lattes and run it again.</p>`,
+ko:`<p>변수는 값에 붙이는 <b>이름표</b>예요. 여기서 <code>=</code>는 수학의 “같다”가 아니라 “오른쪽 값에 이 이름을 붙인다”는 뜻이에요. 파이썬은 항상 오른쪽을 먼저 계산해요.</p>`,
+start:`lattes = 42
+price = 4.50
+revenue = lattes * price
+print(revenue)`,
+nach:`<details class="tief"><summary>Deeper: Why does Python sometimes calculate oddly?</summary><p>Try <code>print(0.1 + 0.2)</code>. You get <code>0.30000000000000004</code>. Decimal numbers (<code>float</code>) are stored in binary, and 0.1 cannot be written exactly in binary, just like one third in the decimal system.</p><p>For forecasts this does not matter. For bookkeeping it does: there you count whole cents or use the type <code>Decimal</code>. And you never compare decimals with <code>==</code>. You check whether they are close, for example with <code>math.isclose(a, b)</code>.</p><p lang="ko">컴퓨터는 소수를 이진수로 저장해서 0.1을 정확히 표현하지 못해요. 예측에는 문제가 없지만, 회계에서는 센트 단위 정수나 <code>Decimal</code>을 써요. 소수끼리는 <code>==</code>로 비교하지 마세요.</p></details>`,
+merk:['Variable <i lang="ko">변수</i>','<code>price = 4.50</code> sticks the name <code>price</code> on the value 4.50. The right side is calculated first.']},
+
+{id:'k1-gleich', art:'quiz', titel:'What does this print?',
+html:`<p>Read the code line by line and decide before you tap.</p>`,
+code:`coffees = 40
+coffees + 2
+print(coffees)`,
+optionen:[
+{t:'40',ok:1,w:'Exactly. Line 2 does calculate 42, but nobody keeps the result. Only <code>coffees = coffees + 2</code> would move the name tag.'},
+{t:'42',w:'Line 2 calculates 42 and then throws it away. Without <code>=</code>, <code>coffees</code> stays as it was.'},
+{t:'An error message',w:'Line 2 is allowed, just useless. Python does not complain about results that nobody uses.'}]},
+
+{id:'k1-umhaengen', art:'quiz', titel:'Does the old tag follow?',
+html:`<p>The matcha latte gets more expensive. Before that, someone saves the old price. What does this code print?</p>`,
+ko:`<p><code>old = price</code>는 “old라는 이름표를 price가 <b>지금</b> 가리키는 값에 붙인다”는 뜻이에요. 나중에 <code>price</code>를 다른 값으로 옮겨도 <code>old</code>는 원래 값에 그대로 붙어 있어요.</p>`,
+code:`price = 4.50
+old = price
+price = 4.80
+print(old)`,
+optionen:[
+{t:'4.5',ok:1,w:'Right. Line 2 sticks a second name tag on the value 4.5. Line 3 moves only the tag <code>price</code>. <code>old</code> stays where it is.'},
+{t:'4.8',w:'<code>old</code> is not connected to the name <code>price</code>, but to the value it had in line 2. Python does not go back and update it, unlike a spreadsheet cell.'},
+{t:'price',w:'<code>print(old)</code> shows the value behind the name, never the name itself.'}]},
+
+{id:'k1-namen', art:'fehler', titel:'Good names, bad names',
+html:`<p>Names may contain letters, digits and <code>_</code>. In Python you write them in small letters with underscores: <code>price_latte</code>. This style is called <b>snake_case</b>.</p><p>One of these lines makes Python give up at once. <b>Tap it.</b></p>`,
+code:`staff_today = 4
+revenue_fri = 612.0
+2nd_shift = 3
+croffle_price = 6.50`, falsch:2,
+hinweis:'This name is fine: letters, digits and underscores, and it starts with a letter.',
+erkl:'A name must not start with a digit, so <code>2nd_shift</code> is not allowed. <code>shift_2</code> works. And names are for people: <code>revenue_fri</code> will still make sense in three months, <code>r2</code> will not.'},
+
+{id:'k1-typen', art:'quiz', titel:'Number or text?',
+html:`<p>Every value has a type <i lang="ko">자료형</i>. You will need three all the time:</p>
+<ul><li><code>int</code>: whole numbers <i lang="ko">정수</i>, <code>42</code></li><li><code>float</code>: decimals with a point <i lang="ko">실수</i>, <code>4.50</code></li><li><code>str</code>: text in quotes <i lang="ko">문자열</i>, <code>"Bingsu"</code></li></ul>
+<p>The type decides what <code>+</code> or <code>*</code> means. This matters as soon as you load data from the till app: numbers often arrive as text.</p><p>What does this code print?</p>`,
+ko:`<p>따옴표가 있으면 숫자처럼 보여도 <b>문자열</b>이에요. 계산대 앱에서 데이터를 내려받으면 숫자가 문자열로 들어오는 경우가 많아서, <code>int()</code>나 <code>float()</code>로 바꿔야 계산할 수 있어요.</p>`,
+code:`tables = "3"
+print(tables * 2)`,
+optionen:[
+{t:'33',ok:1,w:'Right. <code>"3"</code> is text, and text times 2 means: write it twice. With <code>int(tables) * 2</code> you would get 6.'},
+{t:'6',w:'That would be the number <code>3</code>. The quotes turn it into text, and <code>* 2</code> repeats text.'},
+{t:'An error message',w:'Text times a whole number is allowed and repeats the text. <code>"3" + 2</code> would be an error.'}],
+merk:['Changing types <i lang="ko">형 변환</i>','<code>int("3")</code> makes a whole number, <code>float("3.5")</code> a decimal, <code>str(3)</code> text.']},
+
+{id:'k1-rest', art:'code', titel:'Exercise: mandu by the plate', pruefen:1,
+html:`<p>Python has two kinds of division, and one extra operator you will love:</p>
+<ul><li><code>50 / 6</code> gives <code>8.333…</code>, normal division</li><li><code>50 // 6</code> gives <code>8</code>, how often it fits completely <i lang="ko">몫</i></li><li><code>50 % 6</code> gives <code>2</code>, what is left over <i lang="ko">나머지</i></li></ul>
+<p>The kitchen made 75 mandu. A plate holds 8. How many full plates are there, and how many mandu are left over?</p>`,
+ko:`<p><code>//</code>는 <b>몫</b>, <code>%</code>는 <b>나머지</b>예요. 나중에 날짜 계산에서도 자주 써요. 예를 들어 <code>day % 7</code>은 요일이 7일마다 반복되는 것을 표현해요.</p>`,
+start:`mandu = 75
+per_plate = 8
+
+plates = 0
+left_over = 0
+print(plates, "plates,", left_over, "left over")`,
+test:`assert plates != 0, "plates is still 0. How often does 8 fit into 75?"
+assert plates != 75 / 8, "That is 9.375 plates. We need full plates only: use // instead of /."
+assert plates == 9, f"You get {plates} plates. Try mandu // per_plate."
+assert left_over != 0, "Now the rest: which operator gives you what is left over?"
+assert left_over == 3, f"You get {left_over} left over. Try mandu % per_plate."
+assert "9" not in _code.replace("9 plates", ""), "Correct numbers! But let Python calculate them from mandu and per_plate."`,
+tipps:['For full plates use <code>//</code>.','For the rest use <code>%</code> with the same two variables.'],
+loesung:`mandu = 75
+per_plate = 8
+
+plates = mandu // per_plate
+left_over = mandu % per_plate
+print(plates, "plates,", left_over, "left over")`,
+merk:['Whole division <i lang="ko">몫과 나머지</i>','<code>75 // 8</code> is 9, <code>75 % 8</code> is 3.']},
+
+{id:'k1-rechnen', art:'code', titel:'Exercise: a morning at the till', pruefen:1,
+html:`<p>This morning 42 matcha lattes and 31 croffles went over the counter. Calculate the total revenue <i lang="ko">매출</i> and store it in the variable <code>revenue</code>.</p>`,
+start:`lattes = 42
+croffles = 31
+price_latte = 4.80
+price_croffle = 6.50
+
+revenue = 0
+print("Revenue:", revenue)`,
+test:`assert abs(revenue) > 0, "revenue is still 0. Replace the 0 with a calculation."
+assert abs(revenue - 201.6) > 0.01, "That is only the lattes. The croffles are still missing."
+assert abs(revenue - 201.5) > 0.01, "That is only the croffles. The lattes are still missing."
+assert abs(revenue - 403.1) < 0.01, f"You get {revenue:.2f} EUR. Multiply count by price for both products, then add."
+assert "403" not in _code, "The number is right. But let Python calculate it, then it also works tomorrow."`,
+tipps:['The revenue of one product is count times price.','Multiplication comes before addition, in Python too. You can do both products in one line.','The line starts like this: <code>revenue = lattes * price_latte + …</code>'],
+loesung:`lattes = 42
+croffles = 31
+price_latte = 4.80
+price_croffle = 6.50
+
+revenue = lattes * price_latte + croffles * price_croffle
+print("Revenue:", revenue)`},
+
+{id:'k1-lesen', art:'code', titel:'Exercise: read the error, fix the code', pruefen:1, kaputt:1,
+html:`<p>Every programmer sees error messages all day. They are not a scolding, they are directions. This is how you read them:</p>
+<ul><li>Which <b>line</b>?</li><li>Which <b>type</b> of error, for example <code>NameError</code>?</li><li>Fix <b>one</b> thing, then run again.</li></ul>
+<p>This program has two mistakes. The second one only shows up when the first is fixed. Get it to print <code>Guests: 16</code>.</p>`,
+ko:`<p>오류 메시지는 혼내는 말이 아니라 <b>길 안내</b>예요. ① 몇 번째 줄인지 ② 어떤 종류의 오류인지 보고 ③ <b>한 번에 하나만</b> 고친 다음 다시 실행하세요. 여러 군데를 한꺼번에 고치면 무엇이 문제였는지 알 수 없어요.</p>`,
+start:`tables = 8
+guests = table * 2
+print("Guests: " + guests)`,
+test:`assert guests == 16, f"guests should be 16, you have {guests}."
+assert "Guests: 16" in _aus, f"The text should read Guests: 16. You have: {_aus.strip()}"
+assert "table" in _code.split("guests", 1)[1].split("print")[0], "Right output! But calculate guests from tables, so it still works with 9 tables."`,
+tipps:['Run it and look at line 2. Compare the name with line 1, letter by letter.','In line 3, <code>+</code> tries to join text and a number. Either turn the number into text with <code>str(guests)</code>, or use a comma: <code>print("Guests:", guests)</code>.'],
+loesung:`tables = 8
+guests = tables * 2
+print("Guests: " + str(guests))`,
+merk:['Reading errors <i lang="ko">오류 읽기</i>','Line, type, then fix one thing and run again.']},
+
+{id:'k1-pause1', art:'pause', titel:'Break: names and numbers',
+html:`<p>First part done. You know variables, types and arithmetic, and you have fixed a broken program. Four quick questions, then it is a good moment to stop and drink something.</p>`,
+ko:`<p>첫 번째 파트 끝! 짧은 문제 네 개만 풀고 잠깐 쉬세요. 쉬는 동안에도 뇌는 배운 것을 정리해요.</p>`},
+
+{id:'k1-listen', art:'text', titel:'A week in one list',
+html:`<p>You do not want a new variable for every day. A list <i lang="ko">리스트</i> holds many values in a fixed order. The café is closed on Mondays, so a week has six days:</p>
+<pre class="zeig">sales = [412.5, 388.0, 455.0,
+         612.0, 1240.0, 1180.5]</pre>
+<p>Every value has a position number, the index <i lang="ko">인덱스</i>. Python counts from <b>0</b>. From the end you count with minus. <b>Tap the days:</b></p>`,
+ko:`<p>인덱스는 “맨 앞에서 몇 칸 이동하는가”를 뜻해요. 첫 번째 값은 0칸 이동이라서 <code>sales[0]</code>이에요. 뒤에서부터 셀 때는 <code>-1</code>이 마지막 값이에요. <code>sales[0:3]</code>은 0, 1, 2번만 가져오고 <b>3번은 포함하지 않아요</b>.</p>`,
+widget:'index',
+nach:`<p>With a colon you take several values at once: <code>sales[0:3]</code> gives you positions 0, 1 and 2. The end is not included. This is called slicing <i lang="ko">슬라이싱</i>.</p>
+<details class="tief"><summary>Deeper: Why start at 0, and why leave out the end?</summary><p>The index says how many steps you walk from the start. For the first value you walk none. And because the end is left out, <code>sales[0:3]</code> has exactly 3 values, and <code>[0:3]</code> plus <code>[3:6]</code> is the whole week, with no gap and no overlap.</p><p>Later you split your data in exactly this way: the past for learning, the most recent part for testing.</p><p lang="ko">끝을 포함하지 않기 때문에 <code>[0:3]</code>과 <code>[3:6]</code>을 이어 붙이면 빠지거나 겹치는 날 없이 한 주가 돼요. 나중에 데이터를 “학습용 과거”와 “평가용 최근”으로 나눌 때 똑같은 방법을 써요.</p></details>`,
+merk:['Lists <i lang="ko">리스트</i>','<code>x[0]</code> is the first value, <code>x[-1]</code> the last. <code>x[0:3]</code> gives positions 0, 1, 2. <code>len(x)</code> counts.']},
+
+{id:'k1-ende', art:'quiz', titel:'Only the weekend',
+html:`<p>The list runs from Tuesday to Sunday. Which expression gives you Saturday and Sunday?</p>`,
+code:`sales = [412.5, 388.0, 455.0,
+         612.0, 1240.0, 1180.5]`,
+optionen:[
+{t:'sales[-2:]',mono:1,ok:1,w:'Exactly: from the second-last position to the end. It also works for a list with 300 days.'},
+{t:'sales[4:5]',mono:1,w:'That is only Saturday, because the end (position 5) is left out. <code>sales[4:6]</code> would work.'},
+{t:'sales[5:6]',mono:1,w:'This counts from 1. Position 5 is already Sunday, because Python starts at 0.'},
+{t:'sales[-2]',mono:1,w:'Without the colon you get a single value: only Saturday.'}]},
+
+{id:'k1-werkzeuge', art:'code', titel:'Exercise: the list toolbox', pruefen:1,
+html:`<p>Python comes with tools for lists:</p>
+<ul><li><code>len(sales)</code> counts the values</li><li><code>sum(sales)</code> adds them up</li><li><code>max(sales)</code> and <code>min(sales)</code> find the largest and smallest</li><li><code>sorted(sales)</code> gives you a new, sorted list</li></ul>
+<p>Find the best day, the weakest day and the <b>range</b> <i lang="ko">범위</i>, the distance between them. The range is a first measure of how much your days vary.</p>`,
+start:`sales = [412.5, 388.0, 455.0, 612.0, 1240.0, 1180.5]
+
+best = 0
+weakest = 0
+spread = 0
+print("Best:", best)
+print("Weakest:", weakest)
+print("Range:", spread)`,
+test:`assert best == 1240.0, f"The best day is 1240.0, you have {best}. Which tool finds the largest value?"
+assert weakest == 388.0, f"The weakest day is 388.0, you have {weakest}. Which tool finds the smallest value?"
+assert spread != -852.0, "Almost: the other way round. Best minus weakest."
+assert spread == 852.0, f"The range is best minus weakest. You have {spread}."
+assert "max(" in _code or "sorted(" in _code, "Right! But use a tool instead of typing the number, then it works for next week too."`,
+tipps:['<code>max(sales)</code> gives you the largest value.','You can calculate with your new variables: <code>best - weakest</code>.'],
+loesung:`sales = [412.5, 388.0, 455.0, 612.0, 1240.0, 1180.5]
+
+best = max(sales)
+weakest = min(sales)
+spread = best - weakest
+print("Best:", best)
+print("Weakest:", weakest)
+print("Range:", spread)`,
+merk:['List tools','<code>len</code>, <code>sum</code>, <code>max</code>, <code>min</code>, <code>sorted</code>. And <code>x.append(5)</code> adds a value at the end.']},
+
+{id:'k1-anhaengen', art:'quiz', titel:'Two name tags, one list',
+html:`<p>With <code>append</code> you add a value to the end of a list. Now it gets tricky: here two names meet the same list. What does this code print?</p>`,
+ko:`<p><code>evening = orders</code>는 리스트를 <b>복사하지 않아요</b>. 같은 리스트에 이름표를 하나 더 붙일 뿐이에요. 그래서 한쪽 이름으로 바꾸면 다른 이름으로 봐도 바뀌어 있어요. 진짜 복사본이 필요하면 <code>orders.copy()</code>를 쓰세요.</p>`,
+code:`orders = ["Bingsu", "Croffle"]
+evening = orders
+evening.append("Yuja tea")
+print(len(orders))`,
+optionen:[
+{t:'3',ok:1,w:'Exactly. <code>evening = orders</code> does not copy the list. Both name tags hang on the same list, so the change shows under both names. For a real copy: <code>orders.copy()</code>.'},
+{t:'2',w:'That would be true for a copy. But <code>evening = orders</code> only adds a second name tag to the same list. For a copy you write <code>orders.copy()</code>.'},
+{t:'An error message',w:'Everything here is allowed. That is exactly what makes this trap so nasty: no error, just a surprise.'}],
+nach:`<details class="tief"><summary>Deeper: Why did this not happen with the price?</summary><p>With <code>price = 4.80</code> you <b>moved</b> a name tag to a new value. With <code>append</code> you <b>change the value itself</b>. Lists can be changed (<b>mutable</b>), numbers and text cannot (<b>immutable</b>).</p><p>In data work this is a classic: you clean up a table and accidentally change the original.</p><p lang="ko">숫자와 문자열은 바꿀 수 없는 값(<b>immutable</b>)이고, 리스트는 바꿀 수 있는 값(<b>mutable</b>)이에요. <code>=</code>는 이름표를 옮기고, <code>append</code>는 값 자체를 바꿔요.</p></details>`},
+
+{id:'k1-schleife', art:'code', titel:'Loops in slow motion', zeitlupe:1,
+html:`<p>A <code>for</code> loop <i lang="ko">반복문</i> takes one value after another and runs the indented block each time. Indentation <i lang="ko">들여쓰기</i> is not decoration in Python: it decides what belongs to the loop.</p>
+<p><b>Press “Slow motion”</b> and walk through it step by step. Watch how <code>total</code> grows.</p>`,
+ko:`<p>반복문은 리스트의 값을 하나씩 꺼내서 <b>들여쓴 부분</b>을 매번 실행해요. 들여쓰기(스페이스 4칸)가 “여기까지가 반복”이라는 표시예요. “Slow motion”을 누르면 한 줄씩 실행되면서 변수가 어떻게 바뀌는지 볼 수 있어요.</p>`,
+start:`sales = [612.0, 1240.0, 1180.5]
+
+total = 0
+for day in sales:
+    total = total + day
+print("Fri to Sun:", total)`,
+nach:`<p>This pattern is called an <b>accumulator</b> <i lang="ko">누적</i>: prepare an empty container, add something in every round, use it afterwards. You will meet it everywhere, even in the error of an ML model.</p>
+<p>To play with: indent the <code>print</code> by four spaces. What changes?</p>`,
+merk:['Accumulator <i lang="ko">누적</i>','Before the loop <code>total = 0</code>, inside <code>total = total + x</code>, short <code>total += x</code>. Use it after the loop.']},
+
+{id:'k1-ordnen', art:'ordnen', titel:'Put the code in order',
+html:`<p>The program should count on how many days the café made more than 1000 euros. <code>if</code> <i lang="ko">조건문</i> runs the block below it only when the condition is true.</p><p>Tap the lines in the right order. <b>One line is left over.</b></p>`,
+zeilen:['sales = [612.0, 1240.0, 1180.5]','strong_days = 0','for day in sales:','    if day > 1000:','        strong_days += 1','print(strong_days)'],
+zuviel:['        strong_days = 1'],
+erkl:`First the data, then the empty counter, then loop, condition and counting up. The line <code>strong_days = 1</code> is the trap: it would set the counter back to 1 every time.`},
+
+{id:'k1-wenn', art:'code', titel:'Exercise: plan the shifts', pruefen:1, zeitlupe:1,
+html:`<p>With <code>else</code> you say what happens when the condition is false. Comparisons <i lang="ko">비교</i> are <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> (equal) and <code>!=</code> (not equal).</p>
+<p>Plan the helpers for next week: on days above 1000 euros you need <b>3</b>, on all other days <b>1</b>. How many shifts is that in total?</p>`,
+ko:`<p>주의: <code>=</code> 하나는 <b>이름 붙이기</b>, <code>==</code> 두 개는 <b>같은지 비교하기</b>예요. <code>if</code>와 <code>else</code>는 같은 위치에서 시작하고, 각각의 아래 줄을 한 번 더 들여써요.</p>`,
+start:`sales = [412.5, 388.0, 455.0, 612.0, 1240.0, 1180.5]
+
+shifts = 0
+for day in sales:
+    if day > 1000:
+        shifts += 0  # Your code
+    else:
+        shifts += 0  # Your code
+print("Shifts:", shifts)`,
+test:`assert shifts != 0, "shifts is still 0. Replace both zeros."
+assert shifts != 14, "The two numbers are swapped: 3 helpers on strong days, 1 on the others."
+assert shifts == 10, f"Two strong days with 3 and four others with 1 make 10. You have {shifts}."
+assert "for" in _code, "The number is right. But let the loop do the counting."`,
+tipps:['The block below <code>if</code> runs on strong days, the block below <code>else</code> on all others.','Use “Slow motion” to see which way each day takes.'],
+loesung:`sales = [412.5, 388.0, 455.0, 612.0, 1240.0, 1180.5]
+
+shifts = 0
+for day in sales:
+    if day > 1000:
+        shifts += 3
+    else:
+        shifts += 1
+print("Shifts:", shifts)`,
+merk:['if and else <i lang="ko">조건문</i>','<code>if x > 10:</code> … <code>else:</code> … Compare with <code>==</code>, assign with <code>=</code>.']},
+
+{id:'k1-fehler', art:'fehler', titel:'Find the bug',
+html:`<p>This should print the total. But it prints <code>1180.5</code>, which is only Sunday. Python shows no error, the result is simply wrong. <b>Tap the guilty line.</b></p>`,
+code:`sales = [612.0, 1240.0, 1180.5]
+total = 0
+for day in sales:
+    total = day
+print(total)`, falsch:3,
+hinweis:'This line does its job. Play the loop in your head: what is <code>total</code> after each round?',
+erkl:'<code>total = day</code> overwrites the total in every round. Correct is <code>total = total + day</code>. Silent bugs like this are the dangerous ones. That is why you check results by hand on a tiny example.'},
+
+{id:'k1-range', art:'quiz', titel:'Counting with range',
+html:`<p>Sometimes you do not have a list, you just want to repeat something. <code>range(3)</code> gives you three numbers, one after another. What does this code print, line by line?</p>`,
+ko:`<p><code>range(3)</code>은 0부터 시작해서 3<b> 직전까지</b>, 즉 0, 1, 2를 차례로 줘요. 리스트의 인덱스와 규칙이 같아요.</p>`,
+code:`for table in range(3):
+    print(table)`,
+optionen:[
+{t:'0, 1, 2',ok:1,w:'Right. Like list positions: it starts at 0 and leaves out the end. Three numbers in total.'},
+{t:'1, 2, 3',w:'Python starts at 0. For 1, 2, 3 you write <code>range(1, 4)</code>.'},
+{t:'0, 1, 2, 3',w:'The end is left out, as with slicing. Otherwise it would be four rounds.'},
+{t:'3',w:'<code>range(3)</code> is not the number 3 but a sequence of three numbers.'}],
+merk:['range','<code>range(3)</code> gives 0, 1, 2. <code>range(1, 4)</code> gives 1, 2, 3.']},
+
+{id:'k1-neueliste', art:'code', titel:'Exercise: happy hour', pruefen:1, zeitlupe:1,
+html:`<p>Happy hour: everything is 10 % cheaper. Make a new list with the reduced prices. The pattern is the accumulator again, only this time the container is an empty list.</p>
+<p><code>round(x, 2)</code> rounds to two decimal places.</p>`,
+ko:`<p>누적 패턴과 똑같아요. 이번에는 숫자 <code>0</code> 대신 <b>빈 리스트</b> <code>[]</code>로 시작하고, 더하는 대신 <code>append</code>로 하나씩 넣어요. 머신러닝에서 새로운 특성을 만들 때도 이 방식을 써요.</p>`,
+start:`prices = [4.80, 6.50, 9.80]
+
+happy = []
+for price in prices:
+    # Your code: append the reduced price to happy
+    pass
+print(happy)`,
+test:`assert happy != [], "The list is still empty. Use happy.append(...) inside the loop."
+assert len(happy) == 3, f"There should be 3 prices, you have {len(happy)}. Is the append inside the loop?"
+assert happy != [0.48, 0.65, 0.98], "That is the discount itself. The guest pays the other 90 %: price * 0.9"
+assert all(abs(a - b) < 0.006 for a, b in zip(happy, [4.32, 5.85, 8.82])), f"Expected [4.32, 5.85, 8.82], you have {happy}."
+assert happy == [4.32, 5.85, 8.82], f"Very close! Round to cents with round(..., 2). You have {happy}."
+assert prices == [4.80, 6.50, 9.80], "The original list has changed. Append to happy, not to prices."`,
+tipps:['10 % cheaper means the guest pays 90 %, so <code>price * 0.9</code>.','Add to the list with <code>happy.append(…)</code>. You can delete the <code>pass</code>, it only means “do nothing”.','Complete: <code>happy.append(round(price * 0.9, 2))</code>'],
+loesung:`prices = [4.80, 6.50, 9.80]
+
+happy = []
+for price in prices:
+    happy.append(round(price * 0.9, 2))
+print(happy)`,
+nach:`<details class="tief"><summary>Deeper: The one-line version</summary><p>Python has a short form for exactly this pattern, the <b>list comprehension</b>:</p><pre class="zeig">happy = [round(p * 0.9, 2) for p in prices]</pre><p>Read it from the middle: “for every <code>p</code> in <code>prices</code>, calculate this”. You will see it a lot in other people’s code. Use it when it stays readable. The long version is never wrong.</p><p lang="ko"><b>리스트 컴프리헨션</b>은 같은 일을 한 줄로 쓰는 방법이에요. 가운데의 <code>for</code>부터 읽으면 쉬워요: “prices 안의 각 p에 대해 왼쪽 계산을 한다.”</p></details>`},
+
+{id:'k1-pause2', art:'pause', titel:'Break: lists and loops',
+html:`<p>Second part done, and it was the hardest one. Loops and lists are the engine of nearly every program. Four quick questions, then take a break.</p>`,
+ko:`<p>가장 어려운 파트를 끝냈어요! 반복문이 아직 헷갈려도 괜찮아요. “Slow motion”으로 몇 번 더 보면 점점 익숙해져요.</p>`},
+
+{id:'k1-funktionen', art:'quiz', titel:'Functions: print is not return',
+html:`<p>A function <i lang="ko">함수</i> is a recipe with a name. <code>def</code> writes it down, only calling it cooks it. With <code>return</code> <i lang="ko">반환</i> it hands you a result that you can keep using.</p>
+<pre class="zeig">def with_tip(bill: float) -> float:
+    return bill * 1.10</pre>
+<p><code>: float</code> and <code>-> float</code> are <b>type hints</b> <i lang="ko">타입 힌트</i>: they say what goes in and what comes out.</p>
+<details class="tief"><summary>Deeper: What does Python do with type hints?</summary><p>While running: nothing. <code>with_tip("10")</code> only fails at the multiplication, not because of the hint. Type hints are for people, and for tools like <b>mypy</b>, which reads your code without running it and finds such calls early.</p><p>We write them from day one. In chapter 8 you switch on mypy and get the payoff.</p><p lang="ko">타입 힌트는 실행에 영향을 주지 않아요. 사람과 <b>mypy</b> 같은 검사 도구를 위한 메모예요. mypy는 코드를 실행하지 않고 읽기만 해서 잘못된 호출을 미리 찾아줘요.</p></details>
+<p>Now a popular trap. What does this code print?</p>`,
+ko:`<p><code>print</code>는 화면에 <b>보여주기만</b> 하고, <code>return</code>은 결과를 <b>돌려줘요</b>. 주방에 비유하면 <code>print</code>는 요리를 유리창 너머로 보여주는 것이고, <code>return</code>은 접시를 실제로 건네주는 거예요. <code>return</code>이 없으면 함수는 <code>None</code>(아무것도 없음)을 돌려줘요.</p>`,
+karte:'<p>What does this code print?</p>',
+code:`def double(x):
+    print(x * 2)
+
+result = double(4)
+print(result)`,
+optionen:[
+{t:'8, then None',ok:1,w:'Strong! The function shows the 8 but hands nothing back. Without <code>return</code> every function gives you <code>None</code>, “nothing”.'},
+{t:'8, then 8',w:'That would need a <code>return x * 2</code> after the <code>print</code>. Here the 8 is only shown, and <code>result</code> is <code>None</code>.'},
+{t:'Only 8',w:'There are two prints: one inside the function and one at the end. The second shows <code>None</code>, because the function returns nothing.'}],
+merk:['Functions <i lang="ko">함수</i>','<code>def name(x: float) -> float:</code> and below it, indented, <code>return …</code>. Without <code>return</code> you get <code>None</code>.']},
+
+{id:'k1-erste', art:'code', titel:'Exercise: your first function', pruefen:1,
+html:`<p>Write a function that adds a tip to a bill. It takes two values, separated by a comma. These are called parameters <i lang="ko">매개변수</i>.</p>
+<p>A bill of 40 euros with a 10 % tip makes 44 euros.</p>`,
+ko:`<p>함수 안에서는 <code>bill</code>과 <code>percent</code>를 이미 값이 들어 있는 변수처럼 쓰면 돼요. 실제 값은 함수를 <b>부를 때</b> 정해져요. 10%는 <code>10 / 100</code>, 즉 0.1이에요.</p>`,
+start:`def add_tip(bill: float, percent: float) -> float:
+    return bill
+
+
+print(add_tip(40, 10))
+print(add_tip(25, 20))`,
+test:`_r = add_tip(40, 10)
+assert _r is not None, "The function gives back None. Is a return missing?"
+assert abs(_r - 40) > 0.01, "The tip is not added yet. You still return the bill itself."
+assert abs(_r - 4) > 0.01, "That is only the tip. Add it to the bill."
+assert abs(_r - 50) > 0.01, "You added 10 euros, not 10 percent. 10 percent of the bill is bill * percent / 100."
+assert abs(_r - 44) < 0.01, f"40 euros plus 10 % should be 44, you get {_r}."
+assert abs(add_tip(25, 20) - 30) < 0.01, f"25 euros plus 20 % should be 30, you get {add_tip(25, 20)}. Do you use percent, or a fixed 10?"`,
+tipps:['The tip alone is <code>bill * percent / 100</code>.','Return the bill plus the tip.'],
+loesung:`def add_tip(bill: float, percent: float) -> float:
+    return bill + bill * percent / 100
+
+
+print(add_tip(40, 10))
+print(add_tip(25, 20))`},
+
+{id:'k1-lokal', art:'quiz', titel:'What happens in the kitchen',
+html:`<p>Here the name <code>total</code> appears twice: outside and inside the function. What does this code print?</p>`,
+ko:`<p>함수 안에서 만든 변수는 <b>그 안에서만</b> 살아요(<b>지역 변수</b>). 주방에서 쓰는 그릇과 홀에서 쓰는 그릇에 같은 이름이 붙어 있어도 서로 다른 그릇인 것과 같아요. 밖으로 나오는 것은 <code>return</code>으로 건네준 값뿐이에요.</p>`,
+code:`total = 100
+
+def add(x):
+    total = x + 1
+    return total
+
+add(5)
+print(total)`,
+optionen:[
+{t:'100',ok:1,w:'Right. The <code>total</code> inside is a separate, local variable. It disappears when the function is done. And nobody stored the returned 6.'},
+{t:'6',w:'The function does return 6, but nobody stores it. For that you would need <code>total = add(5)</code>.'},
+{t:'106',w:'The function never touches the 100. It makes its own <code>total</code>, which only exists inside.'}],
+merk:['Local variables <i lang="ko">지역 변수</i>','What you create inside a function stays inside. Only <code>return</code> brings it out.']},
+
+{id:'k1-schnitt', art:'code', titel:'Exercise: the average', pruefen:1, zeitlupe:1,
+html:`<p>In old Korean, <i lang="ko">가온</i> means the middle. The most common way to describe the middle of your numbers is the average <i lang="ko">평균</i>.</p><p>Write a function that returns the average of a sales list. It should work for <b>any</b> list, no matter how long.</p>`,
+start:`def average(sales: list[float]) -> float:
+    total = 0
+    # Your code
+
+
+print(average([400.0, 600.0]))`,
+test:`_r = average([400.0, 600.0])
+assert _r is not None, "The function gives back None. Is a return missing?"
+assert abs(_r - 1000) > 0.01, "That is the total. Now divide it by the number of values."
+assert abs(_r - 500) < 0.01, f"For 400 and 600 the answer should be 500, you get {_r}."
+_r = average([100.0, 200.0, 600.0])
+assert abs(_r - 100) > 0.01 and abs(_r - 100/3) > 0.01, "With three values the loop stops too early. Is the return indented too far?"
+assert abs(_r - 300) < 0.01, f"With three values (100, 200, 600) you get {_r:.2f} instead of 300. Did you use a fixed number instead of len(sales)?"`,
+tipps:['First you need the total. You already know the accumulator pattern.','<code>len(sales)</code> tells you how many values are in the list.','The <code>return</code> stands at the same level as the <code>for</code>, not inside the loop.'],
+loesung:`def average(sales: list[float]) -> float:
+    total = 0
+    for day in sales:
+        total += day
+    return total / len(sales)
+
+
+print(average([400.0, 600.0]))`,
+nach:`<details class="tief"><summary>Deeper: Is there a shorter way? And what about empty lists?</summary><p>Yes: <code>return sum(sales) / len(sales)</code>. Python brings a lot of tools. But building it once yourself shows you what happens inside.</p><p>Try <code>average([])</code>. You get a <code>ZeroDivisionError</code>, because you divide by 0. Good functions think about such edge cases. Chapter 3 shows how.</p><p lang="ko"><code>sum()</code>을 쓰면 한 줄로 끝나요. 하지만 빈 리스트를 넣으면 0으로 나누게 되어 <code>ZeroDivisionError</code>가 나요. 이런 예외 상황(edge case)을 다루는 법은 3장에서 배워요.</p></details>`},
+
+{id:'k1-espresso', art:'code', titel:'Exercise: the kitchen ticket', pruefen:1,
+html:`<p>An order comes in: two bibimbap at 12.50 each. The ticket should say <b>2x Bibimbap: 25.00 EUR</b>.</p>
+<p>You build text with values inside using an <b>f-string</b>. After the colon comes the format, <code>.2f</code> means two decimal places:</p>
+<pre class="zeig">milk = 2.345
+print(f"Milk today: {milk:.1f} litres")
+# Milk today: 2.3 litres</pre>
+<p>Let the function return the ticket text for any order.</p>`,
+ko:`<p><b>f-string</b>은 따옴표 앞에 <code>f</code>를 붙인 문자열이에요. 중괄호 <code>{ }</code> 안에 변수나 계산식을 넣으면 그 값이 들어가요. <code>:.2f</code>는 “소수점 아래 두 자리까지”라는 뜻이에요.</p>`,
+start:`def ticket(item: str, count: int, price: float) -> str:
+    return ""
+
+
+print(ticket("Bibimbap", 2, 12.5))
+print(ticket("Bingsu", 1, 9.8))`,
+test:`_r = ticket("Bibimbap", 2, 12.5)
+assert _r is not None, "The function gives back None. Is a return missing?"
+assert isinstance(_r, str), "This is a number, but we need text. Use an f-string: f\\"...\\""
+assert _r != "", "The text is still empty."
+assert "Bibimbap" in _r, f"The name of the dish is missing. You have: {_r}"
+assert "25" in _r, f"The price should be count times price, so 25.00. You have: {_r}"
+assert "25.00" in _r, "Almost! Show the price with two decimal places: :.2f"
+assert _r == "2x Bibimbap: 25.00 EUR", f"The numbers are right. Check spaces and wording. You have: {_r}"
+assert ticket("Bingsu", 1, 9.8) == "1x Bingsu: 9.80 EUR", "It works for bibimbap but not for bingsu. Did you type a fixed name or price?"`,
+tipps:['The curly brackets of an f-string can also hold a calculation.','The text starts like this: <code>f"{count}x {item}: …"</code>','The price part is <code>{count * price:.2f} EUR</code>'],
+loesung:`def ticket(item: str, count: int, price: float) -> str:
+    return f"{count}x {item}: {count * price:.2f} EUR"
+
+
+print(ticket("Bibimbap", 2, 12.5))
+print(ticket("Bingsu", 1, 9.8))`,
+merk:['f-strings','<code>f"{value:.2f} EUR"</code> puts the value into the text with two decimal places.']},
+
+{id:'k1-standard', art:'quiz', titel:'A default for the usual case',
+html:`<p>Most guests order one of each. So the parameter gets a default value <i lang="ko">기본값</i>. What does this code print?</p>`,
+code:`def order(item: str, count: int = 1) -> str:
+    return f"{count}x {item}"
+
+print(order("Yuja tea"))
+print(order("Mandu", count=3))`,
+optionen:[
+{t:'1x Yuja tea, then 3x Mandu',ok:1,w:'Exactly. If you leave <code>count</code> out, the default 1 is used. If you name it, your value wins.'},
+{t:'An error, because count is missing',w:'Without the default that would be true. <code>count: int = 1</code> says: if nobody tells you, take 1.'},
+{t:'1x Yuja tea, then 1x Mandu',w:'The default only counts when you give no value. Here <code>count=3</code> is given.'}],
+merk:['Default values <i lang="ko">기본값</i>','<code>def f(x, n=3):</code> uses 3 if you leave <code>n</code> out.']},
+
+{id:'k1-kombi', art:'code', titel:'Exercise: better or worse than last week?', pruefen:1,
+html:`<p>Managers love percentages. If you went from 200 to 250 euros, that is a change <i lang="ko">변화율</i> of +25 %: the difference divided by the <b>old</b> value, times 100.</p>
+<p>Write <code>change</code>. The second function <code>compare</code> is finished and uses yours. This is how programs grow: small functions that call each other.</p>`,
+ko:`<p>변화율 = (새 값 − <b>이전 값</b>) ÷ <b>이전 값</b> × 100. 기준은 항상 이전 값이에요. <code>:+.1f</code>는 플러스 기호까지 표시하라는 형식이에요.</p>`,
+start:`def change(old: float, new: float) -> float:
+    return 0.0
+
+
+def compare(last: list[float], this: list[float]) -> str:
+    return f"{change(sum(last), sum(this)):+.1f} %"
+
+
+print(change(200, 250))
+print(compare([400.0, 600.0], [450.0, 500.0]))`,
+test:`_r = change(200, 250)
+assert _r is not None, "change gives back None. Is a return missing?"
+assert _r != 0, "change still returns 0.0."
+assert abs(_r - 50) > 0.01, "That is the difference in euros. Divide it by the old value, then times 100."
+assert abs(_r - 0.25) > 0.0001, "Almost: 0.25 as a percentage is 25. Multiply by 100."
+assert abs(_r - 20) > 0.01, "You divided by the new value. The comparison is always with the old one."
+assert abs(_r + 25) > 0.01, "The sign is wrong. New minus old."
+assert abs(_r - 125) > 0.01, "125 % is the new level compared with the old. We want only the change: new minus old first."
+assert abs(_r - 25) < 0.01, f"From 200 to 250 should be 25, you get {_r}. Check the brackets."
+assert compare([400.0, 600.0], [450.0, 500.0]) == "-5.0 %", "compare gives a wrong result. Did you change something in it?"`,
+tipps:['First the difference: <code>new - old</code>.','Python divides before it subtracts. So put brackets around the difference.','Complete: <code>return (new - old) / old * 100</code>'],
+loesung:`def change(old: float, new: float) -> float:
+    return (new - old) / old * 100
+
+
+def compare(last: list[float], this: list[float]) -> str:
+    return f"{change(sum(last), sum(this)):+.1f} %"
+
+
+print(change(200, 250))
+print(compare([400.0, 600.0], [450.0, 500.0]))`},
+
+{id:'k1-bericht', art:'code', titel:'Project: your weekly report', pruefen:1,
+html:`<p>Now everything comes together. Write <code>report</code>, which turns a week into one sentence without decimals (<code>.0f</code>):</p>
+<pre class="zeig">Week: 1000 EUR, average: 500 EUR</pre>
+<p>When the check is green, try a week of your own.</p>`,
+start:`def report(sales: list[float]) -> str:
+    # 1. calculate the total
+    # 2. calculate the average
+    # 3. return the sentence
+    return ""
+
+
+week = [412.5, 388.0, 455.0, 612.0, 1240.0, 1180.5]
+print(report(week))`,
+test:`_r = report([400.0, 600.0])
+assert _r is not None, "The function gives back None. Is a return missing?"
+assert _r != "", "The text is still empty."
+assert "1000" in _r, f"The total of 400 and 600 is missing. You have: {_r}"
+assert "500" in _r, f"The average is still missing. You have: {_r}"
+assert "1000.0" not in _r and "500.0" not in _r, "Almost done: round both numbers with :.0f"
+assert _r.strip() == "Week: 1000 EUR, average: 500 EUR", f"The numbers are right! Only the wording is different. You have: {_r}"
+assert "average: 200 EUR" in report([100.0, 200.0, 300.0]), "With three days the average is wrong. Do you use len(sales)?"`,
+tipps:['<code>sum(sales)</code> and <code>len(sales)</code> save you the loop.','Store total and average in their own variables first. That is easier to read.','The sentence: <code>f"Week: {total:.0f} EUR, average: {avg:.0f} EUR"</code>'],
+loesung:`def report(sales: list[float]) -> str:
+    total = sum(sales)
+    avg = total / len(sales)
+    return f"Week: {total:.0f} EUR, average: {avg:.0f} EUR"
+
+
+week = [412.5, 388.0, 455.0, 612.0, 1240.0, 1180.5]
+print(report(week))`},
+
+{id:'k1-prognose', art:'code', titel:'Project: your first forecast', pruefen:1,
+html:`<p>Time to look into the future. What will next Saturday bring? A simple and surprisingly strong idea: take the average of the last few Saturdays. This is called a <b>moving average</b> <i lang="ko">이동 평균</i>.</p>
+<p>Write <code>forecast</code>. It uses only the <b>last</b> <code>n</code> values of the list.</p>`,
+ko:`<p>오래된 데이터까지 모두 평균 내면 최근의 변화를 놓쳐요. 그래서 <b>마지막 n개</b>만 써요. 뒤에서 n개를 자르는 방법은 이미 배웠어요: <code>[-2:]</code>를 떠올려 보세요. 숫자 대신 변수를 넣어도 돼요.</p>`,
+start:`def forecast(values: list[float], n: int = 3) -> float:
+    # 1. take the last n values
+    # 2. return their average
+    return 0.0
+
+
+saturdays = [1050, 1100, 1240, 1180, 1300]
+print("Next Saturday:", forecast(saturdays), "EUR")`,
+test:`_s = [1050, 1100, 1240, 1180, 1300]
+_r = forecast(_s)
+assert _r is not None, "The function gives back None. Is a return missing?"
+assert _r != 0, "forecast still returns 0.0."
+assert abs(_r - 1174) > 0.01, "That is the average of all Saturdays. Use only the last n: values[-n:]"
+assert abs(_r - 1130) > 0.01, "Those are the first three. The last three start at -n: values[-n:]"
+assert abs(_r - 3720) > 0.01, "That is the sum of the last three. Divide it by how many there are."
+assert abs(_r - 1240) < 0.01, f"The last three are 1240, 1180 and 1300, so 1240. You get {_r}."
+assert abs(forecast(_s, n=1) - 1300) < 0.01, "With n=1 it should simply repeat the last Saturday. Do you use n, or a fixed 3?"
+assert abs(forecast(_s, n=2) - 1240) < 0.01, "It works for n=3 but not for n=2. Do you divide by a fixed 3?"`,
+tipps:['The last two values were <code>sales[-2:]</code>. With a variable: <code>values[-n:]</code>.','Store them first: <code>last = values[-n:]</code>. Then you need the average of <code>last</code>.','Second line: <code>return sum(last) / len(last)</code>'],
+loesung:`def forecast(values: list[float], n: int = 3) -> float:
+    last = values[-n:]
+    return sum(last) / len(last)
+
+
+saturdays = [1050, 1100, 1240, 1180, 1300]
+print("Next Saturday:", forecast(saturdays), "EUR")`,
+nach:`<p>That is a real forecasting method. In chapter 10 it becomes your <b>baseline</b>: every machine learning model has to beat this function first.</p>
+<details class="tief"><summary>Deeper: How big should n be?</summary><p>A small <code>n</code> reacts quickly but jumps with every coincidence. A large <code>n</code> is calm but notices changes late. There is no perfect answer, you have to test it on your data. A number like this, which you choose and the model does not learn, is called a <b>hyperparameter</b>.</p><p lang="ko"><code>n</code>이 작으면 변화에 빨리 반응하지만 우연에도 흔들리고, 크면 안정적이지만 변화를 늦게 알아차려요. 이렇게 모델이 배우는 것이 아니라 <b>사람이 정하는 숫자</b>를 <b>하이퍼파라미터</b>라고 해요.</p></details>`,
+merk:['Moving average <i lang="ko">이동 평균</i>','Average of the last <code>n</code> values: <code>sum(v[-n:]) / n</code>. A simple, honest forecast.']},
+
+{id:'k1-fertig', art:'abschluss', titel:'Chapter done',
+html:`<p>You can now store values, walk through lists, make decisions, write your own functions and read error messages. And you have already forecast a Saturday. Everything else in this course stands on this.</p>`,
+ko:`<p>변수, 리스트, 반복문, 조건문, 함수를 배웠고 첫 번째 예측까지 해냈어요. 앞으로 나올 모든 내용의 기초예요. 정말 수고했어요!</p>`}
+],
+karten:[
+{id:'k1-c-mod',ab:'k1-rest',html:'<p>What does this code print?</p>',code:'eggs = 20\nprint(eggs // 6, eggs % 6)',optionen:[
+{t:'3 2',ok:1,w:'6 fits into 20 three times (18), and 2 are left over.'},{t:'3.33 2',w:'<code>//</code> gives only whole numbers here. The normal division is <code>/</code>.'},{t:'2 3',w:'<code>//</code> is how often it fits, <code>%</code> is the rest. Here it is swapped.'}]},
+{id:'k1-c-typfehler',ab:'k1-lesen',html:'<p>This line stops with a <code>TypeError</code>. Why?</p>',code:'print("Tables: " + 8)',optionen:[
+{t:'+ cannot join text and a number',ok:1,w:'Use <code>str(8)</code>, a comma or an f-string.'},{t:'The quotes are wrong',w:'The quotes are fine. A wrong quote would be a <code>SyntaxError</code>.'},{t:'print can only show text',w:'<code>print(8)</code> works well. The <code>+</code> is the problem.'}]},
+{id:'k1-c-vergleich',ab:'k1-wenn',html:'<p>You want to check whether <code>day</code> is equal to 0. Which line is right?</p>',optionen:[
+{t:'if day == 0:',mono:1,ok:1,w:'Two equals signs compare. One assigns.'},{t:'if day = 0:',mono:1,w:'A single <code>=</code> assigns a value. Here Python reports a <code>SyntaxError</code>.'},{t:'if day is equal 0:',mono:1,w:'Python does not understand full sentences.'}]},
+{id:'k1-c-append',ab:'k1-neueliste',html:'<p>What does this code print?</p>',code:'x = []\nfor n in [1, 2, 3]:\n    x.append(n * 10)\nprint(x)',optionen:[
+{t:'[10, 20, 30]',ok:1,w:'Each round adds one value to the end.'},{t:'[30]',w:'That would happen if <code>x = []</code> stood inside the loop.'},{t:'60',w:'<code>append</code> collects, it does not add up.'}]},
+{id:'k1-c-prozent',ab:'k1-kombi',html:'<p>Revenue went from 400 to 300 euros. What is the change in percent?</p>',optionen:[
+{t:'-25 %',ok:1,w:'The difference is -100, divided by the old value 400.'},{t:'-33 %',w:'Here you divided by the new value 300. The old value is the reference.'},{t:'-100 %',w:'That is the difference in euros. -100 % would mean no revenue at all.'}]},
+{id:'k1-c-gleitend',ab:'k1-prognose',html:'<p>A moving average with <code>n=2</code>. What does it forecast next?</p>',code:'values = [100, 200, 300, 500]',optionen:[
+{t:'400',ok:1,w:'The average of the last two: 300 and 500.'},{t:'275',w:'That is the average of all four values.'},{t:'700',w:'If the trend goes on like that? A moving average does not know trends, it only looks at the last values.'}]},
+{id:'k1-c-index',ab:'k1-listen',html:'<p>What does this code print?</p>',code:'prices = [2.60, 3.50, 4.80, 6.50]\nprint(prices[1])',optionen:[
+{t:'3.5',ok:1,w:'Position 1 is the second value, because Python counts from 0.'},{t:'2.6',w:'That is position 0. Python counts from 0.'},{t:'4.8',w:'That is position 2.'}]},
+{id:'k1-c-einruecken',ab:'k1-schleife',html:'<p>How often does this code print something?</p>',code:'total = 0\nfor n in [1, 2, 3]:\n    total += n\n    print(total)',optionen:[
+{t:'3 times',ok:1,w:'The <code>print</code> is indented, so it belongs to the loop: 1, 3, 6.'},{t:'Once',w:'That would be the case if the <code>print</code> were not indented.'},{t:'4 times',w:'The list has three values, so there are three rounds.'}]},
+{id:'k1-c-return',ab:'k1-funktionen',html:'<p>What does this code print?</p>',code:'def half(x):\n    return x / 2\n\nhalf(100)',optionen:[
+{t:'Nothing at all',ok:1,w:'The function returns 50.0, but nobody prints or stores it.'},{t:'50.0',w:'The value is calculated, but without <code>print</code> you do not see it.'},{t:'None',w:'<code>None</code> would come from a missing <code>return</code>, and even that only with <code>print</code>.'}]},
+{id:'k1-c-fstring',ab:'k1-espresso',html:'<p>What does this code print?</p>',code:'milk = 7.856\nprint(f"{milk:.1f} litres")',optionen:[
+{t:'7.9 litres',ok:1,w:'<code>.1f</code> rounds to one decimal place.'},{t:'7.8 litres',w:'The format does not cut off, it rounds.'},{t:'{milk:.1f} litres',w:'That happens without the <code>f</code> before the quotes.'}]}
+]});
+
+KAPITEL.push({
+id:'ml0', titel:'Taster: A Look into the Future', dauer:'30 to 45 minutes',
+ziel:'A first taste of where this course is going. You do not need to understand every line yet, the ideas are enough.',
+schritte:[
+{id:'ml0-warm', art:'warmup', titel:'Warm-up',
+html:`<p>Before we start, pull a few things out of your memory. What takes a little effort to remember stays the longest.</p>`},
+
+{id:'ml0-fehler', art:'code', titel:'How wrong is a forecast?', pruefen:1, zeitlupe:1,
+html:`<p>Every forecast <i lang="ko">예측</i> is wrong. The question is <b>by how much</b>. The most common measure is the mean absolute error, <b>MAE</b> <i lang="ko">평균 절대 오차</i>: take the difference for each day, drop the minus sign, then average.</p>
+<p>Two new helpers: <code>abs(-30)</code> turns it into 30, and <code>zip</code> walks through two lists at the same time.</p>
+<p>Complete the line inside the loop.</p>`,
+ko:`<p><b>MAE</b>는 “예측이 하루에 평균 몇 유로 빗나갔는가”를 말해요. 순서는 이래요: ① 실제값과 예측값의 차이를 구하고 ② <code>abs()</code>로 마이너스를 없애고 ③ 평균을 내요. 마이너스를 없애지 않으면 +10과 -10이 서로 지워져서 예측이 완벽한 것처럼 보여요.</p>`,
+start:`def mae(actual: list[float], forecast: list[float]) -> float:
+    total = 0
+    for a, f in zip(actual, forecast):
+        total += 0  # Your code
+    return total / len(actual)
+
+
+saturdays = [1240, 1180, 1390]
+week_before = [1310, 1240, 1180]
+print("MAE:", mae(saturdays, week_before), "EUR")`,
+test:`_r = mae([100, 200], [110, 170])
+assert _r != 0, "The error is still 0. Inside the loop, add the difference between a and f."
+assert abs(_r - 10) > 0.01 and abs(_r + 10) > 0.01, "Plus and minus cancel each other out. Use abs(...), so every difference counts."
+assert abs(_r - 20) < 0.01, f"With differences of 10 and 30 the answer should be 20, you get {_r}."`,
+tipps:['The difference for one day is <code>a - f</code>.','Without <code>abs</code>, +10 and -10 would add up to 0, as if the forecast were perfect.'],
+loesung:`def mae(actual: list[float], forecast: list[float]) -> float:
+    total = 0
+    for a, f in zip(actual, forecast):
+        total += abs(a - f)
+    return total / len(actual)
+
+
+saturdays = [1240, 1180, 1390]
+week_before = [1310, 1240, 1180]
+print("MAE:", mae(saturdays, week_before), "EUR")`,
+nach:`<p>The forecast “same as last Saturday” is a <b>baseline</b> <i lang="ko">기준 모델</i>. Every model must beat it. Otherwise it is not worth the effort.</p>
+<details class="tief"><summary>Deeper: MAE or RMSE?</summary><p>The <b>RMSE</b> squares the differences, averages them and takes the square root. So one day with an error of 400 euros weighs much more than four days with 100.</p><p>Which one fits is a business question. Does one big miss hurt more than many small ones, for example too few people on shift at the Schützenfest? Then rather RMSE. Does every euro cost the same? Then MAE.</p><p lang="ko"><b>RMSE</b>는 차이를 제곱해서 평균을 낸 뒤 제곱근을 구해요. 그래서 한 번의 큰 실수에 훨씬 큰 벌점을 줘요. 축제 날 직원이 부족한 것처럼 큰 실수가 특히 치명적이면 RMSE, 모든 1유로가 똑같이 중요하면 MAE가 어울려요.</p></details>`,
+merk:['MAE <i lang="ko">평균 절대 오차</i>','Average of <code>abs(actual - forecast)</code>. You can read it directly in euros.']},
+
+{id:'ml0-gerade', art:'text', titel:'You are the model',
+html:`<p>The warmer it gets, the more bingsu you sell. A <b>linear regression</b> <i lang="ko">선형 회귀</i> draws a straight line through the points. It only looks for two numbers: the slope <i lang="ko">기울기</i> and the height <i lang="ko">절편</i>.</p><p><b>Move the sliders</b> until the line fits well. Can you get close to the best result?</p>`,
+ko:`<p>선형 회귀는 점들 사이를 가장 잘 지나가는 <b>직선</b>을 찾는 방법이에요. 찾아야 할 숫자는 두 개뿐이에요. <b>기울기</b>: 1도 오를 때 빙수가 몇 개 더 팔리는가. <b>절편</b>: 0도일 때의 값. 컴퓨터가 “학습한다”는 말은, 오차가 가장 작아지도록 이 숫자들을 조절한다는 뜻이에요.</p>`,
+widget:'gerade',
+nach:`<p>For a model, “learning” means exactly this: turning the knobs until the error is small. Big neural networks have billions of knobs, but the idea stays the same.</p>
+<details class="tief"><summary>Deeper: How does the computer find the best line?</summary><p>It minimises the sum of the squared differences. Seen as a function of the two knobs, this sum is a bowl with exactly one lowest point (as long as the temperatures are not all the same). You can calculate that point directly: the slope is the <b>covariance</b> of temperature and sales divided by the <b>variance</b> of the temperature.</p><p>More complex models have no such formula. There you walk down the bowl step by step. That is called <b>gradient descent</b>.</p><p lang="ko">오차의 제곱을 모두 더한 값은 그릇 모양의 곡면이 되고, 가장 낮은 점이 딱 하나 있어요. 선형 회귀는 그 점을 공식으로 바로 구해요: 기울기 = <b>공분산 ÷ 분산</b>. 더 복잡한 모델에는 공식이 없어서 그릇의 벽을 한 걸음씩 내려가요. 이것이 <b>경사 하강법</b>이에요.</p></details>`,
+merk:['Linear regression <i lang="ko">선형 회귀</i>','Forecast = height + slope × feature. Learning means finding the numbers with the smallest error.']},
+
+{id:'ml0-modell', art:'code', titel:'The same with scikit-learn',
+html:`<p>Here a real model learns from two years of an invented Korean café in Neuss, with Schützenfest and Christmas market. It trains on the past and is measured on the last 60 opening days.</p>
+<p><b>Run it.</b> The first time, larger packages are loaded, so Wi-Fi is best. Then add <code>"friday"</code> and <code>"market"</code> to the list <code>features</code>. Does it get better?</p>`,
+ko:`<p>코드의 흐름만 보면 돼요. ① CSV 파일을 읽고 ② 특성(feature)을 만들고 ③ 과거 데이터로 <code>fit</code>(학습)하고 ④ 최근 60일을 <code>predict</code>(예측)해요. 그리고 “지난주와 똑같이”라는 기준과 비교해요. <code>features</code> 목록에 <code>"friday"</code>와 <code>"market"</code>을 추가하면서 오차가 어떻게 변하는지 보세요.</p>`,
+start:`import matplotlib.pyplot as plt
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+df = pd.read_csv("cafe.csv", sep=";", decimal=",")
+df["date"] = pd.to_datetime(df["date"], format="%d.%m.%Y")
+day = df["date"].dt.dayofweek  # 0 = Monday
+df["weekend"] = (day >= 5).astype(int)
+df["friday"] = (day == 4).astype(int)
+df["market"] = (df["event"] == "Christmas market").astype(int)
+
+features = ["weekend", "temperature"]
+
+train, test = df.iloc[:-60], df.iloc[-60:]
+model = LinearRegression()
+model.fit(train[features], train["revenue"])
+forecast = model.predict(test[features])
+
+# 6 opening days back = same weekday, one week earlier
+baseline = df["revenue"].shift(6).iloc[-60:]
+print(f"Baseline: {mean_absolute_error(test['revenue'], baseline):.0f} EUR off")
+print(f"Model:    {mean_absolute_error(test['revenue'], forecast):.0f} EUR off")
+
+plt.figure(figsize=(6, 3.5))
+plt.plot(test["date"], test["revenue"], color="#1f2430", label="actual")
+plt.plot(test["date"], forecast, color="#d2333f", label="forecast")
+plt.legend()
+plt.gcf().autofmt_xdate()
+plt.show()`,
+nach:`<p>At first the model <b>loses</b> against “same as last week”: 143 to 101 euros. With <code>"friday"</code> it gets to 126, with <code>"market"</code> to 42. The algorithm did not change. What changed is how much you told it about the café. That is where you have the advantage.</p>
+<details class="tief"><summary>Deeper: Why two years of data?</summary><p>The last 60 opening days are in late autumn, so they fall into the Christmas market. With only one year of data the market would never appear during training, and the feature <code>market</code> would be worthless. A model can only learn what it has seen at least once.</p><p>For the Schützenfest this means: with one or two examples, your own experience is often better than any model.</p><p lang="ko">모델은 <b>한 번이라도 본 것</b>만 배울 수 있어요. 데이터가 1년치뿐이면 학습 기간에 크리스마스 마켓이 한 번도 나오지 않아서 <code>market</code> 특성이 쓸모없어져요. 1년에 한 번뿐인 축제는 매니저의 경험이 모델보다 나은 경우가 많아요.</p></details>`},
+
+{id:'ml0-leck', art:'quiz', titel:'Too good to be true',
+html:`<p>Someone shows you a model that hits daily revenue to within 8 euros. It uses these features <i lang="ko">특성</i>:</p><ul><li>Day of the week</li><li>Weather forecast from the day before</li><li>Number of receipts of that day</li><li>Revenue one week earlier</li></ul><p>What is wrong here?</p>`,
+ko:`<p>각 특성에 대해 이렇게 물어보세요: <b>“예측하는 그 순간에 이 값을 이미 알고 있나요?”</b> 모른다면 모델이 미래를 몰래 훔쳐보는 셈이에요. 이것을 <b>데이터 누수(data leakage)</b>라고 해요.</p>`,
+optionen:[
+{t:'The receipts of that day',ok:1,w:'Exactly. You only know the number of receipts in the evening. The model secretly looks into the future. This is called <b>data leakage</b>, and it is a very common reason for dreamlike results.'},
+{t:'The weather forecast',w:'You already know it the day before, so it is allowed. Only the <i>measured</i> weather of tomorrow would be cheating.'},
+{t:'The revenue one week earlier',w:'That is in the past and known. Features like this are often among the best.'},
+{t:'Nothing, the model is just good',w:'With an error this small, be suspicious. Ask about each feature: do I already know it when I need the forecast?'}],
+merk:['Data leakage <i lang="ko">데이터 누수</i>','Ask about every feature: do I already know this value at the moment I make the forecast?']},
+
+{id:'ml0-overfit', art:'text', titel:'Memorising is not understanding',
+html:`<p>When it is really hot, guests prefer the lake, so a straight line does not fit. The slider makes the curve more flexible. The model sees the <b>dark</b> points while learning. The <b>red rings</b> are new days.</p><p><b>Find the flexibility with the smallest error on the new days.</b></p>`,
+ko:`<p>시험 문제의 답만 외운 학생은 새로운 문제를 못 풀죠. 모델도 똑같아요. 곡선이 너무 유연하면 학습 데이터의 <b>우연</b>까지 외워 버려요. 이것이 <b>과적합(overfitting)</b>이에요. 그래서 항상 모델이 본 적 없는 데이터로 평가해야 해요.</p>`,
+widget:'overfit',
+nach:`<p>On the days it learned from, the error keeps shrinking. On new days it grows again at some point: the model memorises coincidence. This is called <b>overfitting</b> <i lang="ko">과적합</i>.</p>
+<details class="tief"><summary>Deeper: Bias, variance and why you need three data sets</summary><p>A curve that is too stiff is wrong in a systematic way (high <b>bias</b>). One that is too flexible jumps somewhere else with every new data set (high <b>variance</b>). You want the middle.</p><p>Just now you chose the flexibility by looking at the new days. Strictly speaking they are no longer new, and their error looks a little too good. That is why you split into three parts: <b>training</b> to learn, <b>validation</b> to choose and <b>test</b> for the one honest measurement at the end.</p><p lang="ko">너무 뻣뻣하면 <b>편향(bias)</b>이 크고, 너무 유연하면 <b>분산(variance)</b>이 커요. 데이터는 세 부분으로 나눠요: <b>학습용</b>은 배우기, <b>검증용</b>은 모델 고르기, <b>테스트용</b>은 마지막에 한 번만 하는 정직한 평가.</p></details>`,
+merk:['Overfitting <i lang="ko">과적합</i>','Small error in training, big error on new data. Always measure on data the model has never seen.']},
+
+{id:'ml0-daten', art:'code', titel:'Your own numbers', csv:1,
+html:`<p>The code shows the average revenue per weekday in the invented café. With a CSV export from a till app you can do the same: <b>choose a file</b>, change the file name in the code to <code>"sales.csv"</code> and adjust the column names.</p><p>The file stays in this browser and is not sent anywhere. If the numbers belong to your employer, check first that you may use them here.</p>`,
+ko:`<p>독일식 CSV는 칸을 <b>세미콜론(;)</b>으로 나누고 소수점에 <b>쉼표(,)</b>를 써요. 그래서 <code>sep=";"</code>와 <code>decimal=","</code>를 꼭 알려줘야 해요. 파일은 이 브라우저 안에만 저장되고 어디에도 전송되지 않아요.</p>`,
+start:`import pandas as pd
+
+df = pd.read_csv("cafe.csv", sep=";", decimal=",")
+print(df.head(3))
+
+df["date"] = pd.to_datetime(df["date"], format="%d.%m.%Y")
+names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+df["day"] = df["date"].dt.dayofweek
+average = df.groupby("day")["revenue"].mean()
+
+print()
+for number, revenue in average.items():
+    print(f"{names[number]}: {revenue:7.0f} EUR")`,
+nach:`<details class="tief"><summary>Deeper: Why sep=";" and decimal=","?</summary><p>CSV means “comma-separated values”. But in Germany the comma is already the decimal sign, so many programs separate with semicolons. Without these two settings pandas reads everything as one single column, or takes <code>412,50</code> for text, and you cannot average text.</p></details>`,
+merk:['Load a German CSV','<code>pd.read_csv("file.csv", sep=";", decimal=",")</code>']},
+
+{id:'ml0-fertig', art:'abschluss', titel:'Taster done',
+html:`<p>You measured a forecast, fitted a model by hand and met the two most common traps. In the course we now build this up properly, until it works with real sales.</p>`,
+ko:`<p>예측 오차 재기, 직접 모델 맞추기, 데이터 누수와 과적합까지 맛봤어요. 이제 기초부터 차근차근 쌓아 가면 돼요!</p>`}
+],
+karten:[
+{id:'ml0-c-baseline',ab:'ml0-fehler',html:'<p>On average your model is 90 euros off. What do you need to judge that?</p>',optionen:[
+{t:'The error of a simple baseline',ok:1,w:'If “same as last week” is only 80 euros off, the model is useless.'},{t:'A more complex model',w:'First you need a comparison. Without a baseline you do not know whether 90 is good.'},{t:'The error on the training data',w:'That only says how well the model repeats what it already knows.'}]},
+{id:'ml0-c-overfit',ab:'ml0-overfit',html:'<p>Error in training: 5 euros. Error on new days: 210 euros. What happened?</p>',optionen:[
+{t:'Overfitting',ok:1,w:'The model memorised the training days.'},{t:'The model is too simple',w:'Then the training error would be large too.'},{t:'Everything is normal',w:'A small gap is normal, forty times is not.'}]}
+]});
+
+</script>
+<script>
+'use strict';
+// ---------- Hilfen ----------
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bau=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+const mische=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const TAG=864e5;
+const datum=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const morgens=(tage)=>{const d=new Date();d.setHours(4,0,0,0);if(new Date()<d)d.setDate(d.getDate()-1);d.setDate(d.getDate()+tage);return +d};
+const min=s=>s<60?(s?'under 1 min':'0 min'):s<3600?Math.round(s/60)+' min':Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min';
+const mehrzahl=(n,e,m)=>n+' '+(n===1?e:m);
+const FARB=/(#.*)|([fr]?"""[\s\S]*?(?:"""|$)|[fr]?"(?:\\.|[^"\\\n])*"?|[fr]?'(?:\\.|[^'\\\n])*'?)|\b(def|return|for|in|if|elif|else|while|import|from|as|and|or|not|True|False|None|class|with|try|except|finally|raise|assert|lambda|pass|break|continue|is)\b|\b(\d[\d_]*(?:\.\d+)?)\b|\b([a-zA-Z_]\w*)(?=\()/g;
+const farbe=c=>{let o='',i=0;c.replace(FARB,(m,k,t,w,n,f,p)=>{o+=esc(c.slice(i,p))+`<span class="s-${k?'c':t?'t':w?'k':n?'n':'f'}">${esc(m)}</span>`;i=p+m.length});return o+esc(c.slice(i))};
+
+// ---------- Kurs ----------
+const SCHRITTE=[],SCHRITT={},KARTE={};
+KAPITEL.forEach(k=>{let tl=0;k.schritte.forEach((s,i)=>{s.kap=k;s.i=i;s.teil=tl;if(k.teile?.[tl]?.[2]===s.id)tl++;SCHRITTE.push(s);SCHRITT[s.id]=s;
+  if(s.art==='quiz')KARTE[s.id]={id:s.id,ab:s.id,html:s.karte||(s.html.match(/<p>(?:(?!<p>)[\s\S])*$/)||[s.html])[0],code:s.code,optionen:s.optionen,kap:k};
+  if(s.id==='ml0-leck')KARTE[s.id].html=s.html});
+  (k.karten||[]).forEach(c=>KARTE[c.id]={...c,kap:k})});
+
+// ---------- Speicher ----------
+const KEY='nunchi-v1',LEER=()=>({v:1,schritte:{},karten:{},code:{},notiz:{},tage:{},pos:{},csv:null,spiel:{bohnen:0,funde:{},stempel:{},naechst:2,ruhig:false,ton:false,ko:false,aktion:''}});
+let speicherOk=true,S=LEER();
+const lies=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.v===1?{...LEER(),...x,spiel:{...LEER().spiel,...x.spiel}}:LEER()}catch{return LEER()}};
+try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');S=lies()}catch{speicherOk=false}
+const sichere=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));speicherOk=true}catch{speicherOk=false}};
+const setz=(g,id,neu)=>{S[g][id]={...S[g][id],...neu,t:Date.now()};sichere()};
+const st=id=>S.schritte[id]||{};
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)S=lies()});
+try{navigator.storage?.persist?.().catch(()=>{})}catch{}
+function vereine(a,b){
+  const o=LEER();
+  for(const g of['schritte','karten','code','notiz'])for(const id of new Set([...Object.keys(a[g]||{}),...Object.keys(b[g]||{})])){
+    const x=a[g]?.[id],y=b[g]?.[id];o[g][id]=!x?y:!y?x:(y.t||0)>(x.t||0)?y:x;
+    if(g==='schritte'&&x&&y)o[g][id]={...o[g][id],s:Math.max(x.s||0,y.s||0),fertig:Math.min(x.fertig||Infinity,y.fertig||Infinity)};
+    if(o[g][id].fertig===Infinity)delete o[g][id].fertig}
+  for(const d of new Set([...Object.keys(a.tage||{}),...Object.keys(b.tage||{})]))o.tage[d]=Math.max(a.tage?.[d]||0,b.tage?.[d]||0);
+  o.pos=(b.pos?.t||0)>(a.pos?.t||0)?b.pos:a.pos||{};o.csv=a.csv||b.csv||null;const p=a.spiel||{},q=b.spiel||{};o.spiel={...LEER().spiel,...q,...p,bohnen:Math.max(p.bohnen||0,q.bohnen||0),funde:{...q.funde,...p.funde},stempel:{...q.stempel,...p.stempel}};return o}
+
+// ---------- Zeit ----------
+let aktiv=Date.now(),jetzt=null;
+for(const e of['pointerdown','keydown','scroll','input','touchmove'])addEventListener(e,()=>aktiv=Date.now(),{passive:true,capture:true});
+setInterval(()=>{if(document.hidden||Date.now()-aktiv>9e4)return;
+  const d=datum();S.tage[d]=(S.tage[d]||0)+5;
+  if(jetzt)S.schritte[jetzt]={t:Date.now(),...S.schritte[jetzt],s:(st(jetzt).s||0)+5};sichere();stempeln()},5000);
+
+// ---------- Wiederholung ----------
+const ABSTAND=[1,3,7,16,35,90];
+const karteNeu=(id,gut)=>{if(!S.karten[id])setz('karten',id,{box:gut?1:0,faellig:morgens(gut?3:1),gut:gut?1:0,nein:gut?0:1})};
+function karteAntwort(id,gut){const k=S.karten[id]||{box:0,gut:0,nein:0};
+  const box=gut?Math.min(k.box+1,ABSTAND.length-1):0;
+  setz('karten',id,{box,faellig:morgens(ABSTAND[box]),gut:k.gut+(gut?1:0),nein:k.nein+(gut?0:1)})}
+const faellig=()=>Object.keys(S.karten).filter(id=>KARTE[id]&&S.karten[id].faellig<=Date.now()).sort((a,b)=>S.karten[a].faellig-S.karten[b].faellig);
+function fertig(id){if(st(id).fertig)return;setz('schritte',id,{fertig:Date.now()});lohnSchritt(id);
+  const s=SCHRITT[id];(s.kap.karten||[]).filter(c=>c.ab===id).forEach(c=>{if(!S.karten[c.id])setz('karten',c.id,{box:0,faellig:morgens(1),gut:0,nein:0})})}
+
+// ---------- Belohnungen ----------
+const LOB=[['잘했어요!','Well done!'],['대박!','Awesome!'],['최고예요!','You’re the best!'],['완벽해요!','Perfect!'],['멋져요!','Great!'],['좋아요!','Nice!']];
+const STUFEN=[[0,'Guest','손님'],[80,'Trainee','수습 직원'],[200,'Barista','바리스타'],[400,'Head barista','수석 바리스타'],[700,'Shift planner','근무 설계자'],[1100,'Data detective','데이터 탐정'],[1700,'Forecaster','예측 전문가'],[2600,'Master of nunchi','눈치의 달인']];
+const schale=(f,i)=>`<ellipse cx="32" cy="57" rx="22" ry="3" fill="#0002"/><path d="M8 30h48c0 15-9 25-24 25S8 45 8 30z" fill="${f}"/><ellipse cx="32" cy="30" rx="24" ry="8" fill="#fff6ea"/>${i}`;
+const becher=(f,k)=>`<ellipse cx="32" cy="58" rx="17" ry="3" fill="#0002"/><path d="M17 16h30l-4 40H21z" fill="#fff" stroke="#c9bdb8" stroke-width="1.5"/><path d="M18.500 27h27L42.500 54h-21z" fill="${f}"/>${k}`;
+const DINGE={
+americano:['Iced Americano','아이스 아메리카노',becher('#5a3020','<rect x="22" y="30" width="9" height="9" rx="2" fill="#fff8" transform="rotate(-12 26 34)"/><rect x="32" y="34" width="9" height="9" rx="2" fill="#fff6" transform="rotate(15 36 38)"/><path d="M36 28l5-22" stroke="#c8303c" stroke-width="3"/>')],
+matcha:['Matcha latte','말차라떼',becher('#8fb35a','<path d="M19.300 34q6 7 13 2t12.500 2L42.500 54h-21z" fill="#f4f0dc"/><path d="M34 28l4-22" stroke="#2f8f6b" stroke-width="3"/>')],
+cappuccino:['Cappuccino','카푸치노','<ellipse cx="30" cy="55" rx="24" ry="5" fill="#e8d8d2"/><path d="M12 26h36v10c0 11-8 17-18 17s-18-6-18-17z" fill="#c8303c"/><path d="M48 29h4a6 6 0 0 1 0 13h-5" fill="none" stroke="#c8303c" stroke-width="4"/><ellipse cx="30" cy="26" rx="18" ry="6" fill="#a8683f"/><path d="M30 30c-9-3-6-7-2-6 1 0 2 1 2 2 0-1 1-2 2-2 4-1 7 3-2 6z" fill="#fff6ea"/>'],
+yuja:['Yuja tea','유자차','<ellipse cx="32" cy="57" rx="20" ry="3" fill="#0002"/><path d="M14 20h34v24a11 11 0 0 1-11 11H25a11 11 0 0 1-11-11z" fill="#ffd45e" stroke="#e0a92a" stroke-width="1.500"/><path d="M48 26h3a7 7 0 0 1 0 14h-3" fill="none" stroke="#e0a92a" stroke-width="3"/><circle cx="31" cy="34" r="9" fill="#ffb52e" stroke="#fff3c4" stroke-width="2"/><path d="M31 25v18M22 34h18M25 28l12 12M37 28L25 40" stroke="#fff3c4" stroke-width="1.500"/>'],
+croffle:['Croffle','크로플','<ellipse cx="32" cy="52" rx="27" ry="6" fill="#e6e2df"/><path d="M10 46c0-14 9-27 22-27s22 13 22 27c-7 5-37 5-44 0z" fill="#d98f3a"/><path d="M18 30l28 19M14 39l18 11M25 22l27 18M46 30L18 49M50 39L34 50M39 22L12 41" stroke="#a9621c" stroke-width="2.500"/><circle cx="32" cy="17" r="9" fill="#fff6ea"/><path d="M27 14q5-5 10 0" stroke="#5a3020" stroke-width="3" fill="none"/>'],
+bingsu:['Bingsu','빙수',schale('#2b5fb3','<path d="M11 30C14 14 24 8 32 8s18 6 21 22c-8 6-34 6-42 0z" fill="#fbfdff" stroke="#d5e2f0"/><path d="M20 19q12-11 24 0-3 9-7 4-5 7-9 0-5 5-8-4z" fill="#8c2f3a"/><circle cx="32" cy="8" r="5" fill="#d2333f"/><rect x="17" y="24" width="6" height="6" rx="1" fill="#e9c78f"/><rect x="42" y="25" width="6" height="6" rx="1" fill="#e9c78f"/>')],
+bibimbap:['Bibimbap','비빔밥',schale('#2c2726','<path d="M32 30L10 28q6-6 16-6z" fill="#2f8f6b"/><path d="M32 30L26 22q9-1 18 1z" fill="#f08a24"/><path d="M32 30l12-7q9 2 11 7z" fill="#8c4a2a"/><path d="M32 30l23 1q-7 6-18 7z" fill="#ffd45e"/><path d="M32 30l4 8q-14 0-22-5z" fill="#f4ede0"/><ellipse cx="32" cy="29" rx="9" ry="5" fill="#fff"/><ellipse cx="32" cy="28.500" rx="4" ry="2.800" fill="#ffb52e"/>')],
+bulgogi:['Bulgogi bowl','불고기 덮밥',schale('#c8303c','<path d="M12 29q6-8 12-3 7-9 13-2 8-6 14 4-9 8-20 8t-19-7z" fill="#7a3f22"/><path d="M18 28q5-4 9 0M31 27q5-4 9 0" stroke="#a9653f" stroke-width="2" fill="none"/><path d="M25 32l5-3M38 31l4 2M33 24l3 2" stroke="#6fbf73" stroke-width="3" stroke-linecap="round"/><path d="M22 25l1 0M36 29l1 0M45 28l1 0M29 34l1 0" stroke="#fff3c4" stroke-width="2.500" stroke-linecap="round"/>')],
+mandu:['Mandu','만두','<ellipse cx="32" cy="52" rx="28" ry="7" fill="#d9a866"/><ellipse cx="32" cy="49" rx="25" ry="5" fill="#f0c98c"/><g fill="#fff6ea" stroke="#d8c3a8" stroke-width="1.500"><path d="M8 46q2-16 13-16t13 16z"/><path d="M30 46q2-16 13-16t13 16z"/><path d="M19 38q2-17 13-17t13 17z"/></g><path d="M26 26l2 5M32 23v7M38 26l-2 5M15 35l2 4M21 33v5M43 33v5M49 35l-2 4" stroke="#d8c3a8" stroke-width="1.500"/>'],
+ramyeon:['Ramyeon','라면',schale('#ffc53d','<ellipse cx="32" cy="30" rx="21" ry="6.500" fill="#d9532c"/><path d="M14 30q4-5 8 0t8 0 8 0 8 0M17 33q4-4 8 0t8 0 8 0" stroke="#ffe08a" stroke-width="2.500" fill="none"/><ellipse cx="41" cy="27" rx="6" ry="4" fill="#fff"/><circle cx="41" cy="27" r="2.500" fill="#ffb52e"/><path d="M20 26l5 1M27 25l3-1" stroke="#2f8f6b" stroke-width="3" stroke-linecap="round"/><path d="M44 22L58 4M48 23L62 7" stroke="#8c4a2a" stroke-width="2.500" stroke-linecap="round"/>')],
+cake:['Sweet potato cake','고구마 케이크','<ellipse cx="32" cy="54" rx="27" ry="6" fill="#e6e2df"/><path d="M8 32l40-12 8 12v18H8z" fill="#ffd98a"/><path d="M8 32h48v6H8z" fill="#8a4a78"/><path d="M8 43h48v3H8z" fill="#fff6ea"/><path d="M8 32l40-12 8 12z" fill="#a8629a"/><circle cx="44" cy="21" r="5" fill="#ffc53d"/>'],
+passion:['Passion fruit matcha','패션프루트 말차',becher('#ffb52e','<path d="M18.500 27h27l-1.500 13q-6 5-12 0t-12 1z" fill="#7fa650"/><path d="M25 46l1 1M31 49l1 1M37 45l1 1M29 43l1 0" stroke="#3a2015" stroke-width="3" stroke-linecap="round"/><path d="M34 28l4-22" stroke="#2b5fb3" stroke-width="3"/>')]};
+const bild=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${DINGE[k][2]}</svg>`;
+const ruhig=()=>S.spiel.ruhig||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const blasen=[];let blaseAn=false,folge=0;
+function blase(h){blasen.push(h);if(blaseAn)return;const n=()=>{const x=blasen.shift();if(!x){blaseAn=false;return}blaseAn=true;const b=document.body.appendChild(bau(`<div class="blase" role="status">${x}</div>`));setTimeout(()=>{b.remove();n()},1900)};n()}
+function konfetti(n=18){if(ruhig())return;const f=['#c8303c','#ffc53d','#2f8f6b','#2b5fb3','#f3a6b4'];
+  for(let i=0;i<n;i++){const e=document.createElement('i'),w=Math.random()*Math.PI*2,r=90+Math.random()*190;e.className='konf';e.style.cssText=`background:${f[i%5]};--x:${Math.cos(w)*r}px;--y:${Math.sin(w)*r+110}px;--d:${Math.random()*900-450}deg`;document.body.append(e);setTimeout(()=>e.remove(),1400)}}
+let tonK;function ton(t){if(!S.spiel.ton)return;try{tonK??=new AudioContext;t.forEach((f,i)=>{const o=tonK.createOscillator(),g=tonK.createGain(),a=tonK.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.13,a);g.gain.exponentialRampToValueAtTime(.001,a+.25);o.connect(g).connect(tonK.destination);o.start(a);o.stop(a+.26)})}catch{}}
+const brumm=m=>{if(!S.spiel.ruhig)try{navigator.vibrate?.(m)}catch{}};
+const stufe=()=>{let i=0;while(STUFEN[i+1]&&S.spiel.bohnen>=STUFEN[i+1][0])i++;return i};
+function lohn(n,lob){const alt=stufe();S.spiel.bohnen+=n;sichere();const l=LOB[Math.random()*LOB.length|0];
+  if(lob)blase(`<span lang="ko">${l[0]}</span> <b>+${n}</b>`);const neu=stufe();
+  if(neu>alt){blase(`Level up: <b>${STUFEN[neu][1]}</b>`);konfetti(34);ton([523,659,784,1047])}}
+function lohnSchritt(id){const s=SCHRITT[id],x=st(id);let n=5,gross=false;
+  if(s.pruefen){n=x.loesung?10:x.tipps?20:30;gross=true}else if(s.art==='quiz')n=x.erst?10:5;else if(s.art==='abschluss'){n=40;gross=true}
+  lohn(n,true);if(gross){konfetti();ton([659,784,988]);brumm([30,40,60])}else{ton([659,784]);brumm(25)}
+  tat();const offen=Object.keys(DINGE).filter(k=>!S.spiel.funde[k]);
+  if(offen.length&&--S.spiel.naechst<=0){const k=offen[Math.random()*offen.length|0];S.spiel.funde[k]=Date.now();S.spiel.naechst=1+(Math.random()*3|0);const h=location.hash;setTimeout(()=>{if(location.hash===h)fund(k)},ruhig()?300:1500)}
+  sichere()}
+function fund(k){const n=Object.keys(S.spiel.funde).length;konfetti(30);ton([523,784,1047]);brumm([40,50,40,50,90]);
+  const e=document.body.appendChild(bau(`<div class="fund" role="dialog" aria-modal="true" aria-label="New on your tray"><div><p class="klein">A guest treats you. New on your tray:</p>${bild(k)}<h2>${DINGE[k][0]}</h2><p lang="ko" style="font-size:20px;margin:0">${DINGE[k][1]}</p><p class="klein" style="margin:8px 0 0">${n} of ${Object.keys(DINGE).length} collected</p><button class="haupt">Yum</button></div></div>`));
+  const zu=()=>e.remove();$('button',e).onclick=zu;e.onclick=x=>{if(x.target===e)zu()};e.onkeydown=x=>{if(x.key==='Escape')zu()};$('button',e).focus({preventScroll:true})}
+function serie(gut){if(!gut){folge=0;return}folge++;if(folge>=3){const n=Math.min(folge,8);lohn(n);blase(`${folge} in a row <b>+${n}</b>`);brumm(20)}}
+function tat(){S.spiel.aktion=datum();sichere();stempeln()}
+function stempeln(){const d=datum();if(S.spiel.stempel[d]||S.spiel.aktion!==d||(S.tage[d]||0)<300)return;
+  S.spiel.stempel[d]=1;sichere();const n=Object.keys(S.spiel.stempel).length;lohn(15);blase(n%10?`New stamp <b lang="ko">참 잘했어요!</b>`:`<b>Stamp card full!</b>`);konfetti(n%10?20:60);ton([784,1047]);brumm([60,40,60]);
+  const h=$('.heute');if(h)h.outerHTML=heuteKarte(true)}
+function tageSerie(){let n=0,t=Date.now();const hat=x=>S.spiel.stempel[datum(x)];if(!hat(t))t-=TAG;
+  for(let i=0;i<999;i++,t-=TAG){if(hat(t))n++;else if(new Date(t).getDay()!==1)break}return n}
+function heuteKarte(neu){const d=datum(),n=Object.keys(S.spiel.stempel).length,voll=n>0&&n%10===0,k=voll?10:n%10,z=Math.min(5,Math.floor((S.tage[d]||0)/60)),a=S.spiel.aktion===d,ss=tageSerie();
+  return `<section class="heute"><h2>Today’s stamp <i lang="ko">오늘의 도장</i></h2><ul><li class="${a?'ja':''}">Finish one step or one review round</li><li class="${z>=5?'ja':''}">Learn for 5 minutes${z<5?` (${z} so far)`:''}</li></ul>
+<div class="karte10" role="img" aria-label="${k} of 10 stamps">${[...Array(10)].map((_,i)=>`<i class="${i<k?'da':''}${neu&&i===k-1?' neu':''}">${i<k?'<span lang="ko">참</span>':i+1}</i>`).join('')}</div>
+<p style="margin:0">${voll?`<b>Card full!</b> Time for your real treat${S.spiel.wunsch?`: ${esc(S.spiel.wunsch)}`:''}.`:`10 stamps are worth a real treat${S.spiel.wunsch?`: <b>${esc(S.spiel.wunsch)}</b>`:'. Choose one under “Me”'}.`} ${ss>1?`<b>${ss} days in a row.</b> `:''}<span class="klein">Closed on Mondays: a missed Monday never breaks your streak.</span></p></section>`}
+function tablett(){const i=stufe(),a=STUFEN[i],b=STUFEN[i+1],p=S.spiel.bohnen,n=Object.keys(S.spiel.funde).length;
+  return `<h2 style="margin-top:14px">${a[1]} <i lang="ko">${a[2]}</i></h2><div class="stufe"><b style="width:${b?(p-a[0])/(b[0]-a[0])*100:100}%"></b></div><p class="klein">${p} beans.${b?` ${b[0]-p} more until ${b[1]}.`:''} Solving an exercise without hints gives the most.</p>
+<h2>Your tray <i lang="ko">내 쟁반</i></h2><p>${n} of ${Object.keys(DINGE).length}. Every few steps a guest treats you to something new.</p><div class="tablett">${Object.entries(DINGE).map(([k,d])=>S.spiel.funde[k]?`<div>${bild(k)}${d[0]}<br><span lang="ko">${d[1]}</span></div>`:`<div class="zu">${bild(k)}Not yet</div>`).join('')}</div>
+<h2>My real treat</h2><p>What do you get for a full card of 10 stamps? Agree on it with someone who likes you.</p><input id="wunsch" maxlength="60" value="${esc(S.spiel.wunsch||'')}" placeholder="e.g. dinner, a day at the sea" aria-label="My real treat" style="width:100%;border:2px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--bg)">
+<h2>Celebrations</h2><div class="reihe"><button class="b-ruhig"></button><button class="b-ton"></button></div>`}
+function spielKnoepfe(){const m=()=>{$('.b-ruhig').textContent=S.spiel.ruhig?'Confetti and vibration: off':'Confetti and vibration: on';$('.b-ton').textContent=S.spiel.ton?'Sound: on':'Sound: off'};m();
+  $('.b-ruhig').onclick=()=>{S.spiel.ruhig=!S.spiel.ruhig;sichere();m();if(!S.spiel.ruhig){konfetti();brumm(30)}};$('.b-ton').onclick=()=>{S.spiel.ton=!S.spiel.ton;sichere();m();ton([659,784,988])};
+  $('#wunsch').oninput=e=>{S.spiel.wunsch=e.target.value;sichere()}}
+
+// ---------- Python ----------
+const HELFER=$('#helfer').textContent;
+const Py={w:null,job:null,bereit:false,
+  start(){if(this.w)return;
+    this.w=new Worker(URL.createObjectURL(new Blob([$('#arbeiter').textContent],{type:'text/javascript'})));
+    this.w.onmessage=({data:{t,d}})=>{if(t==='warm'||t==='fertig')this.bereit=true;const j=this.job;if(!j)return;
+      if(t==='state')j.status(d);if(t==='aus')j.aus(d);
+      if(t==='fertig'||t==='kaputt'){this.job=null;if(t==='kaputt')this.stopp();j.ende(t==='fertig'?JSON.parse(d):{kaputt:d})}};
+    this.w.onerror=e=>{const j=this.job;this.stopp();j?.ende({kaputt:'Python could not start. '+(e.message||'')})}},
+  warm(){if(this.w)return;try{this.start();this.w.postMessage({warm:1,helfer:HELFER})}catch{this.w=null}},
+  stopp(){this.w?.terminate();this.w=null;this.job=null;this.bereit=false},
+  lauf(j){if(this.job)this.stopp();
+    try{this.start()}catch(e){this.w=null;return j.ende({kaputt:'This browser does not let Python run here. ('+e.message+')'})}
+    this.job=j;const dateien={'cafe.csv':beispielCsv()};if(S.csv)dateien['sales.csv']=S.csv.text;
+    this.w.postMessage({helfer:HELFER,code:j.code,test:j.test,spur:j.spur,dateien})}};
+let _csv;
+function beispielCsv(){if(_csv)return _csv;
+  let a=20250101;const z=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const n=()=>Math.sqrt(-2*Math.log(1-z()))*Math.cos(2*Math.PI*z()),de=(x,k)=>x.toFixed(k).replace('.',',');
+  const basis=[1080,0,420,440,455,610,1150],aus=['date;revenue;temperature;event'];
+  for(let i=0;i<731;i++){const d=new Date(Date.UTC(2024,0,1+i)),w=d.getUTCDay(),mt=d.getUTCMonth()+1,t=d.getUTCDate();
+    const temp=11-9.5*Math.cos(2*Math.PI*(i-15)/365)+n()*3,r=n();if(w===1)continue;
+    const fest=mt===8&&t>=23&&t<=27,markt=(mt===11&&t>=21)||(mt===12&&t<=23);
+    const u=basis[w]+9*(temp-11)+(fest?850:0)+(markt?260:0)+r*55;
+    aus.push([String(t).padStart(2,0)+'.'+String(mt).padStart(2,0)+'.'+d.getUTCFullYear(),de(Math.max(0,u),2),de(temp,1),fest?'Schützenfest':markt?'Christmas market':''].join(';'))}
+  return _csv=aus.join('\n')+'\n'}
+
+const zwei=(e,k)=>`${e}</p><p lang="ko">${k}`;
+const FEHLER={
+NameError:e=>{const n=`<code>${esc((e.text.match(/'(.+?)'/)||[])[1]||'?')}</code>`;return zwei(`Python does not know the name ${n}. A typo, missing quotes, or is it only defined further down?`,`파이썬이 ${n}이라는 이름을 몰라요. 오타, 빠진 따옴표, 또는 아직 만들지 않은 변수인지 확인해 보세요.`)},
+IndentationError:()=>zwei('The indentation does not fit. After a colon the next line needs four spaces, and lines that belong together must line up exactly.','들여쓰기가 맞지 않아요. 콜론(:) 다음 줄은 스페이스 4칸을 들여쓰고, 같은 묶음의 줄은 시작 위치가 똑같아야 해요.'),
+SyntaxError:e=>/expected ':'/.test(e.text)?zwei('A colon is missing at the end of the line, as after <code>if</code>, <code>for</code> or <code>def</code>.','줄 끝에 콜론(:)이 빠졌어요.'):/never closed|unmatched/.test(e.text)?zwei('A bracket was left open, or there is one too many.','괄호를 닫지 않았거나 괄호가 하나 더 있어요.'):/unterminated/.test(e.text)?zwei('A text is missing its closing quote.','문자열을 닫는 따옴표가 빠졌어요.'):zwei('Python cannot read this spot. Often one character is missing: bracket, comma, colon or quote. Look at the line above too.','파이썬이 이 부분을 읽지 못해요. 괄호, 쉼표, 콜론, 따옴표가 빠지지 않았는지 보고, 바로 윗줄도 확인해 보세요.'),
+TypeError:e=>/argument/.test(e.text)?zwei('The call does not fit the function: too many or too few values in the brackets.','함수를 부를 때 넣은 값의 개수가 맞지 않아요.'):/NoneType/.test(e.text)?zwei('Something calculates with <code>None</code>, which means “nothing”. Is a <code>return</code> missing in a function?','<code>None</code>(아무것도 없음)으로 계산하고 있어요. 함수에 <code>return</code>이 빠지지 않았나요?'):zwei('Two types meet that do not fit together, for example text and number.','서로 맞지 않는 자료형을 함께 썼어요. 예를 들면 문자열과 숫자예요.'),
+ValueError:()=>zwei('The type is right but the content does not fit, for example <code>int("three")</code>.','자료형은 맞지만 내용이 맞지 않아요. 예: <code>int("three")</code>'),
+IndexError:()=>zwei('This position does not exist in the list. With 6 values the last index is 5.','리스트에 그 번호의 자리가 없어요. 값이 6개면 마지막 인덱스는 5예요.'),
+KeyError:e=>zwei(`There is no key or column called <code>${esc(e.text)}</code>. Watch upper and lower case.`,`<code>${esc(e.text)}</code>라는 키나 열이 없어요. 대문자와 소문자를 확인해 보세요.`),
+ZeroDivisionError:()=>zwei('Something is divided by 0. Is a list empty?','0으로 나누고 있어요. 리스트가 비어 있지 않나요?'),
+AttributeError:()=>zwei('The value exists, but it does not have what stands after the dot. A typo, or a different type than you think?','점(.) 뒤의 기능이 이 값에는 없어요. 오타이거나, 생각한 것과 다른 자료형일 수 있어요.'),
+ModuleNotFoundError:()=>zwei('This package does not exist here. Is the name spelled correctly?','이 패키지를 찾을 수 없어요. 이름을 확인해 보세요.'),
+FileNotFoundError:()=>zwei('This file does not exist. Have you chosen it yet? Your own data is always called <code>sales.csv</code> here.','파일이 없어요. 먼저 파일을 선택했나요? 내 데이터의 이름은 항상 <code>sales.csv</code>예요.'),
+RuntimeError:e=>esc(e.text)};
+FEHLER.TabError=FEHLER.IndentationError;FEHLER.UnboundLocalError=FEHLER.NameError;
+
+// ---------- Editor ----------
+function editor(ziel,{id,start,zeitlupe,test,csv,tipps=[],loesung,neu}){
+  const code=S.code[id]?.c??start;
+  const e=bau(`<div><div class="editor"><div class="tasten" aria-hidden="true">${[['⇥','    '],['⇤','<'],['(','()'],[')',')'],['[','[]'],['"','""'],[':',':'],['=','='],['_','_'],['↶','u']].map(([z,w])=>`<button tabindex="-1" data-w="${esc(w)}">${z}</button>`).join('')}</div>
+<div class="feld"><div class="nr"></div><div class="blatt"><pre aria-hidden="true"></pre><textarea id="code-${id}" aria-label="Python code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div>
+<div class="leisten"><button class="haupt b-lauf">Run</button>${test?'<button class="b-pruef">Check</button>':''}${zeitlupe?'<button class="b-lupe">Slow motion</button>':''}<button class="b-stopp" hidden>Stop</button><button class="b-neu">Reset</button></div></div>
+${csv?`<div class="box"><b>Your own data</b><p class="csvinfo"></p><div class="reihe"><label class="knopf haupt">Choose CSV<input type="file" accept=".csv,.txt,text/csv" hidden></label><button class="csvweg">Delete</button></div></div>`:''}
+<div class="aus" aria-live="polite"></div>${tipps.length||loesung?'<div class="hilfe"></div>':''}</div>`);
+  ziel.append(e);
+  const ta=$('textarea',e),pre=$('.blatt pre',e),nr=$('.nr',e),aus=$('.aus',e);let fz=0,intern=false;
+  const mal=()=>{pre.innerHTML=farbe(ta.value)+'\n';const n=ta.value.split('\n').length;let o='';for(let i=1;i<=n;i++)o+=(i===fz?`<b>${i}</b>`:i)+'\n';nr.innerHTML=o};
+  const merke=()=>{setz('code',id,{c:ta.value})};
+  const tippe=(t,zurueck=0)=>{intern=true;ta.focus();if(!document.execCommand('insertText',false,t)){ta.setRangeText(t,ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}intern=false;if(zurueck)ta.selectionStart=ta.selectionEnd=ta.selectionEnd-zurueck};
+  const zeile=()=>ta.value.slice(ta.value.lastIndexOf('\n',ta.selectionStart-1)+1,ta.selectionStart);
+  const raus=()=>{const a=ta.value.lastIndexOf('\n',ta.selectionStart-1)+1,m=ta.value.slice(a).match(/^ {1,4}/);if(!m)return;const p=Math.max(a,ta.selectionStart-m[0].length);ta.setSelectionRange(a,a+m[0].length);intern=true;if(!document.execCommand('delete'))ta.setRangeText('');intern=false;ta.setSelectionRange(p,p);ta.dispatchEvent(new Event('input'))};
+  ta.value=code;mal();
+  ta.addEventListener('input',()=>{fz=0;mal();merke()});
+  ta.addEventListener('focus',()=>{Py.warm();document.body.classList.add('tippt');$('.editor',e).classList.add('offen')});
+  ta.addEventListener('blur',()=>{document.body.classList.remove('tippt');$('.editor',e).classList.remove('offen')});
+  $('.leisten',e).addEventListener('mousedown',ev=>ev.preventDefault()); // sonst verschiebt sich das Layout vor dem Klick
+  ta.addEventListener('beforeinput',ev=>{if(intern||!ev.cancelable)return;
+    if(ev.inputType==='insertLineBreak'){ev.preventDefault();const l=zeile();tippe('\n'+l.match(/^ */)[0]+(/:\s*(#.*)?$/.test(l)?'    ':''))}
+    else if(ev.inputType==='deleteContentBackward'&&ta.selectionStart===ta.selectionEnd&&/^( {4})+$/.test(zeile())){ev.preventDefault();raus()}
+    else if(ev.inputType==='insertText'&&/^[“”„«»]$/.test(ev.data||'')){ev.preventDefault();tippe('"')}
+    else if(ev.inputType==='insertText'&&/^[‘’‚]$/.test(ev.data||'')){ev.preventDefault();tippe("'")}});
+  ta.addEventListener('keydown',ev=>{
+    if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();los({})}
+    else if(ev.key==='Tab'){ev.preventDefault();ev.shiftKey?raus():tippe('    ')}
+    else if(ev.key==='Escape')ta.blur()});
+  $('.tasten',e).addEventListener('mousedown',ev=>ev.preventDefault());
+  $('.tasten',e).onclick=ev=>{const w=ev.target.dataset?.w;if(!w)return;if(w==='<')raus();else if(w==='u')document.execCommand('undo');else tippe(w,/^(\(\)|\[\]|"")$/.test(w)?1:0)};
+
+  const knoepfe=an=>{$$('.b-lauf,.b-pruef,.b-lupe',e).forEach(b=>b.disabled=an);$('.b-stopp',e).hidden=!an};
+  function los({pruef,spur}){
+    ta.blur();fz=0;mal();aus.innerHTML='';const status=aus.appendChild(bau('<div class="status"></div>'));let text=null,zeichen=0,voll=false;
+    knoepfe(true);
+    const lang=setTimeout(()=>{if(status.isConnected&&/running/.test(status.textContent))status.textContent='Still running. An endless loop? Then press Stop.'},15000);
+    aus.scrollIntoView({block:'nearest',behavior:'smooth'});
+    Py.lauf({code:ta.value,test:pruef?test:'',spur,
+      status:t=>status.textContent=t,
+      aus:t=>{if(voll)return;zeichen+=t.length+1;if(!text)text=aus.appendChild(document.createElement('pre'));text.append((text.textContent?'\n':'')+t);if(zeichen>20000){voll=true;text.append('\n… shortened')}},
+      ende:r=>{clearTimeout(lang);if(!e.isConnected)return;status.remove();knoepfe(false);
+        if(r.kaputt){aus.append(bau(`<div class="box nein"><b>That did not work</b><p>${esc(r.kaputt)}</p></div>`));return}
+        r.bilder.forEach(b=>{const i=new Image;i.alt='Chart from your code';i.src='data:image/png;base64,'+b;aus.append(i)});
+        if(!r.ok){const f=r.fehler;fz=f.zeile||0;mal();
+          aus.append(bau(`<div class="box nein"><b>${f.zeile?'Line '+f.zeile+': ':''}${esc(f.typ)}</b><p>${(FEHLER[f.typ]||(()=>zwei('Python stumbled over something. The original message tells you more.','파이썬이 어딘가에서 막혔어요. 원래 오류 메시지를 확인해 보세요.')))(f)}</p><details><summary>Original message</summary><pre>${esc(f.voll)}</pre></details></div>`))}
+        else if(spur)lupe(aus,ta.value,r);
+        else if(!text&&!r.bilder.length&&!pruef)aus.append(bau('<div class="box"><p>Finished, but nothing to show. Use <code>print(…)</code> to make values visible.</p></div>'));
+        if(pruef){const gut=r.ok&&r.test;neu?.(gut);
+          if(r.ok)aus.append(bau(gut?'<div class="box gut"><b>Correct!</b><p>All checks passed.</p></div>':`<div class="box nein"><b>Not quite yet</b><p>${esc(r.rueckmeldung)}</p></div>`))}
+        else if(r.ok)neu?.(null);
+        aus.lastElementChild?.scrollIntoView({block:'nearest',behavior:'smooth'})}})}
+  $('.b-lauf',e).onclick=()=>los({});if(test)$('.b-pruef',e).onclick=()=>los({pruef:1});if(zeitlupe)$('.b-lupe',e).onclick=()=>los({spur:1});
+  $('.b-stopp',e).onclick=()=>{Py.stopp();knoepfe(false);aus.innerHTML='<div class="box"><p>Stopped. Python starts fresh the next time you run something.</p></div>'};
+  let sicher;$('.b-neu',e).onclick=ev=>{const b=ev.currentTarget;if(!sicher){b.textContent='Really?';sicher=setTimeout(()=>{sicher=0;b.textContent='Reset'},3000);return}
+    clearTimeout(sicher);sicher=0;b.textContent='Reset';ta.value=start;fz=0;mal();delete S.code[id];sichere();aus.innerHTML=''};
+
+  const hilfe=$('.hilfe',e);
+  if(hilfe){const zeig=()=>{const n=st(id).tipps||0,off=st(id).loesung;
+      hilfe.innerHTML=tipps.slice(0,n).map((t,i)=>`<div class="box"><b>Hint ${i+1}</b><p>${t}</p></div>`).join('')+(off?`<div class="box"><b>One possible solution</b></div><pre class="lies">${farbe(loesung)}</pre><p class="klein">Read it, close it in your mind and write it yourself. That way it sticks.</p>`:'')+
+      `<div class="reihe" style="margin-bottom:16px">${n<tipps.length?`<button class="b-tipp">Hint ${n+1} of ${tipps.length}</button>`:!off&&loesung?'<button class="b-loes">Show solution</button>':''}</div>`;
+      const t=$('.b-tipp',hilfe),l=$('.b-loes',hilfe);if(t)t.onclick=()=>{setz('schritte',id,{tipps:n+1});zeig()};if(l)l.onclick=()=>{setz('schritte',id,{loesung:1});zeig()}};zeig()}
+  if(csv){const info=()=>{$('.csvinfo',e).innerHTML=S.csv?`Loaded: <b>${esc(S.csv.name)}</b>, ${mehrzahl(S.csv.text.split('\n').filter(Boolean).length-1,'row','rows')}. Header: <code>${esc(S.csv.text.split('\n')[0].slice(0,160))}</code>`:'No file chosen yet.';$('.csvweg',e).hidden=!S.csv};info();
+    $('.csvweg',e).onclick=()=>{S.csv=null;sichere();info()};
+    $('input[type=file]',e).onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const b=await f.arrayBuffer();let t=new TextDecoder('utf-8').decode(b);if(t.includes('\ufffd'))t=new TextDecoder('windows-1252').decode(b);
+      const alt=S.csv;S.csv={name:f.name,text:t.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n')};sichere();if(!speicherOk){S.csv=alt;sichere();$('.csvinfo',e).textContent='The file is too big for the browser storage. Take a shorter period.'}else info();ev.target.value=''}}
+}
+function lupe(ziel,code,r){
+  const q=r.schritte,z=code.split('\n');let i=0;
+  const e=ziel.appendChild(bau(`<div class="lupe"><ol>${z.map(l=>`<li>${farbe(l)||' '}</li>`).join('')}</ol><div class="unten"><p class="wo"></p><table></table><p class="klein bisher"></p><input type="range" min="0" max="${q.length-1}" value="0" aria-label="Step"><div class="reihe"><button class="zur">Back</button><button class="haupt vor">Next step</button></div></div></div>`));
+  $$('pre',ziel).forEach(p=>p.remove());
+  const mal=()=>{const s=q[i],v=q[i-1]?.f===s.f?q[i-1].v:{};
+    $$('li',e).forEach((l,n)=>l.classList.toggle('da',n+1===s.z));
+    $('.wo',e).innerHTML=(s.z?`Step ${i+1} of ${q.length}: next comes <b>line ${s.z}</b>${s.f?` in <code>${esc(s.f)}</code>`:''}.`:'<b>Done.</b> This is how the variables look at the end.')+(q.length>400&&!s.z?' Slow motion shows only the first 400 steps.':'');
+    $('table',e).innerHTML=Object.entries(s.v).map(([n,w])=>`<tr><td class="${i&&v[n]!==w?'neu':''}">${esc(n)}</td><td class="${i&&v[n]!==w?'neu':''}">${esc(w)}</td></tr>`).join('')||'<tr><td>No variables yet</td></tr>';
+    const a=r.aus.slice(0,s.a).trim();$('.bisher',e).innerHTML=a?'Output so far: <code>'+esc(a.slice(-300))+'</code>':'';
+    $('input',e).value=i;$('.zur',e).disabled=!i;$('.vor',e).disabled=i===q.length-1};
+  $('input',e).oninput=x=>{i=+x.target.value;mal()};$('.zur',e).onclick=()=>{i--;mal()};$('.vor',e).onclick=()=>{i++;mal()};mal()}
+
+// ---------- Fragen ----------
+function frage(ziel,q,{erste,geloest,einmal}){
+  if(q.code)ziel.append(bau(`<pre class="lies">${farbe(q.code)}</pre>`));
+  const w=ziel.appendChild(bau('<div class="wahl"></div>')),r=ziel.appendChild(bau('<div aria-live="polite"></div>'));let versuch=0,zu=false;
+  mische(q.optionen).forEach(o=>{const b=w.appendChild(bau(`<button class="${o.mono?'mono':''}">${esc(o.t)}</button>`));
+    b.onclick=()=>{if(zu)return;versuch++;if(versuch===1){erste?.(!!o.ok);serie(!!o.ok)}b.classList.add(o.ok?'gut':'nein');b.disabled=true;
+      r.innerHTML=`<div class="box ${o.ok?'gut':'nein'}"><b>${o.ok?'Correct':einmal?'Not this time':'Not quite'}</b><p>${o.w}</p></div>`;
+      if(o.ok||einmal){zu=true;$$('button',w).forEach(x=>x.disabled=true);if(!o.ok){const n=q.optionen.find(x=>x.ok);$$('button',w).find(x=>x.textContent===n.t).classList.add('gut');$('.box',r).append(bau(`<p style="margin-top:8px"><b>${esc(n.t)}:</b> ${n.w}</p>`))}geloest?.()}
+      r.scrollIntoView({block:'nearest',behavior:'smooth'})}})}
+
+const ART={
+text(z,s,ok){if(!s.widget)return;const e=z.appendChild(bau('<div class="widget"></div>'));WIDGET[s.widget](e,ok)},
+quiz(z,s,ok){frage(z,s,{erste:g=>{setz('schritte',s.id,{versuche:(st(s.id).versuche||0)+1,erst:st(s.id).erst??g});karteNeu(s.id,g)},geloest:ok})},
+code(z,s,ok){editor(z,{...s,test:s.pruefen?s.test:'',neu:g=>{if(g===null){if(!s.pruefen)ok();return}setz('schritte',s.id,{versuche:(st(s.id).versuche||0)+1});if(g)ok()}})},
+ordnen(z,s,ok){let rest=mische([...s.zeilen,...(s.zuviel||[])]),da=[];
+  const e=z.appendChild(bau('<div><div class="zeilen ablage"></div><div class="zeilen rest"></div><div class="reihe" style="margin-bottom:14px"><button class="haupt b-p">Check</button><button class="b-l">Clear</button></div><div class="r" aria-live="polite"></div></div>'));
+  const mal=()=>{for(const[k,l,m]of[['.ablage',da,rest],['.rest',rest,da]]){const c=$(k,e);c.innerHTML='';l.forEach((t,i)=>{const b=c.appendChild(bau('<button></button>'));b.innerHTML=farbe(t);b.onclick=()=>{l.splice(i,1);m.push(t);$('.r',e).innerHTML='';mal()}})}};mal();
+  $('.b-l',e).onclick=()=>{rest=[...rest,...da];da=[];$('.r',e).innerHTML='';mal()};
+  $('.b-p',e).onclick=()=>{setz('schritte',s.id,{versuche:(st(s.id).versuche||0)+1});
+    let n=0;while(n<da.length&&da[n]===s.zeilen[n])n++;const gut=n===s.zeilen.length&&da.length===n;
+    $$('.ablage button',e).forEach((b,i)=>{b.classList.toggle('gut',i<n);b.classList.toggle('nein',i===n)});
+    $('.r',e).innerHTML=gut?`<div class="box gut"><b>Correct</b><p>${s.erkl}</p></div>`:`<div class="box nein"><b>Not yet</b><p>${n===da.length?'Everything is right so far, but lines are missing.':'Everything above the red line is right. Tap it to put it back.'}</p></div>`;if(gut)ok()}},
+fehler(z,s,ok){const e=z.appendChild(bau('<div><div class="zeilen"></div><div class="r" aria-live="polite"></div></div>'));let zu=false;
+  s.code.split('\n').forEach((l,i)=>{const b=$('.zeilen',e).appendChild(bau('<button></button>'));b.innerHTML=farbe(l);b.onclick=()=>{if(zu)return;const g=i===s.falsch;setz('schritte',s.id,{versuche:(st(s.id).versuche||0)+1});b.classList.add(g?'gut':'nein');
+    $('.r',e).innerHTML=`<div class="box ${g?'gut':'nein'}"><b>${g?'Found it':'This one is innocent'}</b><p>${g?s.erkl:s.hinweis}</p></div>`;if(g){zu=true;ok()}}})},
+warmup(z,s,ok){const andere=Object.keys(S.karten).filter(id=>KARTE[id]&&KARTE[id].kap!==s.kap).sort((a,b)=>S.karten[a].box-S.karten[b].box||S.karten[a].faellig-S.karten[b].faellig).slice(0,4);
+  if(!andere.length){z.append(bau('<div class="box"><p>You have not collected any questions from other chapters yet. So let’s go straight on.</p></div>'));ok();return}
+  const letzte=Math.max(0,...SCHRITTE.filter(x=>x.kap!==s.kap).map(x=>st(x.id).fertig||0)),t=Math.floor((Date.now()-letzte)/TAG);
+  z.append(bau(`<p class="klein">${t>0?`Your last new step was ${mehrzahl(t,'day','days')} ago.`:'Fresh from today.'} These are the questions you are least sure about.</p>`));runde(z,andere,ok)},
+pause(z,s,ok){runde(z,mische(Object.values(KARTE).filter(c=>c.kap===s.kap&&SCHRITT[c.ab].teil===s.teil).map(c=>c.id)).slice(0,4),ok,true)},
+abschluss(z,s,ok){const k=s.kap,x=k.schritte.filter(a=>a!==s),z1=x.reduce((a,b)=>a+(st(b.id).s||0),0),f=x.filter(a=>st(a.id).fertig).length,q=x.filter(a=>a.art==='quiz'),g=q.filter(a=>st(a.id).erst).length;
+  z.append(bau(`<div class="widget"><div class="werte"><span><b>${f}/${x.length}</b><br>steps solved</span><span><b>${min(z1)}</b><br>learning time</span>${q.length?`<span><b>${g}/${q.length}</b><br>right first time</span>`:''}</div></div>`));
+  if(f<x.length)z.append(bau(`<div class="box"><b>Still open</b><p>${x.filter(a=>!st(a.id).fertig).map(a=>`<a href="#s-${a.id}">${esc(a.titel)}</a>`).join(', ')}</p></div>`));
+  z.append(bau('<div class="box"><b>What’s next</b><p>From tomorrow the first questions wait for you under “Review”.</p></div>'));ok()}
+};
+function runde(z,ids,ende,ohnePlan){const box=z.appendChild(document.createElement('div')),q=ids.map(id=>({id}));let gut=0,n=0;
+  const naechste=()=>{box.innerHTML='';const c=q.shift();if(!c){box.append(bau(`<div class="box gut"><b>Round done</b><p>${gut} of ${ids.length} right on the first try.</p></div>`));tat();konfetti(26);ende?.();return}
+    const k=KARTE[c.id];if(!c.nochmal)n++;
+    box.append(bau(`<p class="klein">${c.nochmal?'Once more':`Question ${n} of ${ids.length}`}, from “${esc(k.kap.titel)}”</p>`));const t=box.appendChild(document.createElement('div'));t.innerHTML=k.html;
+    frage(box,k,{einmal:1,erste:g=>{if(!c.nochmal){if(!ohnePlan)karteAntwort(c.id,g);if(g){gut++;lohn(3)}}if(!g)q.push({id:c.id,nochmal:1})},geloest:()=>{const b=box.appendChild(bau('<button class="haupt" style="width:100%">Next</button>'));b.onclick=()=>{naechste();z.scrollIntoView({block:'nearest'})};b.scrollIntoView({block:'nearest',behavior:'smooth'})}})};naechste()}
+
+// ---------- Widgets ----------
+const WIDGET={
+index(e,ok){const v=[412.5,388,455,612,1240,1180.5],t=['Tue','Wed','Thu','Fri','Sat','Sun'],zahl=x=>Number.isInteger(x)?x+'.0':x;
+  e.innerHTML=`<div class="saeulen">${v.map((x,i)=>`<button aria-pressed="false" aria-label="${t[i]}, ${x} euros" style="height:${x/12.4}%">${t[i]}</button>`).join('')}</div><p class="r" style="margin:0">Tap a day.</p>`;let g=new Set;
+  $$('button',e).forEach((b,i)=>b.onclick=()=>{$$('button',e).forEach(x=>x.setAttribute('aria-pressed',x===b));g.add(i);$('.r',e).innerHTML=`<code>sales[${i}]</code> and <code>sales[${i-6}]</code> both give you <b>${zahl(v[i])}</b>`;if(g.size>=3)ok()})},
+gerade(e,ok){const P=[[12,13],[14,19],[15,16],[17,25],[19,24],[20,31],[22,29],[23,37],[25,35],[27,44],[29,43],[31,53]],n=P.length;
+  const mx=P.reduce((a,p)=>a+p[0],0)/n,my=P.reduce((a,p)=>a+p[1],0)/n,B=P.reduce((a,[x,y])=>a+(x-mx)*(y-my),0)/P.reduce((a,[x])=>a+(x-mx)**2,0),A=my-B*mx;
+  const rmse=(a,b)=>Math.sqrt(P.reduce((s,[x,y])=>s+(y-a-b*x)**2,0)/n),best=rmse(A,B),X=x=>40+(x-10)*13,Y=y=>220-y*3.5;
+  e.innerHTML=`<svg viewBox="0 0 340 262" role="img" aria-label="Bingsu sold by temperature with a line you can move"><defs><clipPath id="cg"><rect x="40" y="8" width="290" height="212"/></clipPath></defs><path d="M40 8V220H330" fill="none" stroke="var(--mute)"/>${[0,20,40,60].map(y=>`<text x="34" y="${Y(y)+4}" text-anchor="end">${y}</text>`).join('')}${[10,20,30].map(x=>`<text x="${X(x)}" y="237" text-anchor="middle">${x}°</text>`).join('')}<text x="185" y="256" text-anchor="middle">Temperature. Vertical: bingsu per day</text><g class="ab" stroke="#c8303c" stroke-dasharray="3 3" clip-path="url(#cg)"></g><line class="g" stroke="#c8303c" stroke-width="4" clip-path="url(#cg)"/>${P.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5.500" fill="var(--ink)"/>`).join('')}</svg>
+<div class="regler"><label for="rs">Slope: <span class="ws"></span></label><input id="rs" type="range" min="0" max="4" step="0.05" value="0.5"><label for="rh">Height at 0°: <span class="wh"></span></label><input id="rh" type="range" min="-40" max="30" step="0.5" value="15"></div>
+<div class="werte"><span>Your error<br><b class="f"></b></span><span>Best possible<br><b>${best.toFixed(1)}</b></span></div><p class="r"></p><button class="auto">Show the best result</button>`;
+  const mal=()=>{const b=+$('#rs',e).value,a=+$('#rh',e).value,f=rmse(a,b);$('.ws',e).textContent=b.toFixed(2)+' bingsu per degree';$('.wh',e).textContent=a.toFixed(1);$('.f',e).textContent=f.toFixed(1);
+    const g=$('.g',e);g.setAttribute('x1',X(10));g.setAttribute('y1',Y(a+b*10));g.setAttribute('x2',X(32.3));g.setAttribute('y2',Y(a+b*32.3));$('.ab',e).innerHTML=P.map(([x,y])=>`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(y)}" y2="${Y(a+b*x)}"/>`).join('');
+    const nah=f<best*1.15;$('.r',e).innerHTML=nah?'<b>Very good!</b> It does not have to be any closer.':'The dashed lines are the differences. Make them small overall. The error shown is the RMSE.';if(nah)ok()};
+  $$('input',e).forEach(i=>i.oninput=mal);$('.auto',e).onclick=()=>{$('#rs',e).value=B;$('#rh',e).value=A;mal()};mal()},
+overfit(e,ok){const f=x=>420+30*x-0.95*(x-12)*(x-12)*(x>12?1.6:1),T=[[2,40],[5,-45],[8,35],[11,-30],[15,55],[18,-50],[22,45],[25,-40],[29,50],[33,-35]].map(([x,r])=>[x,f(x)+r]),N=[[3.5,-20],[6.5,25],[9.500,-25],[13,20],[16.5,-15],[20,20],[23.5,-25],[27,15],[31,-10]].map(([x,r])=>[x,f(x)+r]);
+  const u=x=>(x-17.5)/15.5;
+  const passe=g=>{const m=g+1,M=Array.from({length:m},(_,i)=>[...Array.from({length:m},(_,j)=>T.reduce((s,[x])=>s+u(x)**(i+j),0)),T.reduce((s,[x,y])=>s+y*u(x)**i,0)]);
+    for(let i=0;i<m;i++){let p=i;for(let r=i+1;r<m;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;[M[i],M[p]]=[M[p],M[i]];for(let r=0;r<m;r++)if(r!==i){const q=M[r][i]/M[i][i];for(let c=i;c<=m;c++)M[r][c]-=q*M[i][c]}}
+    const c=M.map((z,i)=>z[m]/z[i]);return x=>c.reduce((s,k,i)=>s+k*u(x)**i,0)};
+  const mae=(D,h)=>D.reduce((s,[x,y])=>s+Math.abs(y-h(x)),0)/D.length,E=[1,2,3,4,5,6,7,8].map(g=>{const h=passe(g);return{g,h,a:mae(T,h),b:mae(N,h)}}),best=E.reduce((a,b)=>b.b<a.b?b:a),gut=g=>E[g-1].b<best.b+1.5;WIDGET._E=E;
+  const X=x=>44+x*8.2,Y=y=>220-(y-200)*0.27;
+  e.innerHTML=`<svg viewBox="0 0 340 262" role="img" aria-label="Revenue by temperature with a curve of adjustable flexibility"><defs><clipPath id="co"><rect x="44" y="6" width="290" height="214"/></clipPath></defs><path d="M44 8V220H330" fill="none" stroke="var(--mute)"/>${[300,500,700,900].map(y=>`<text x="38" y="${Y(y)+4}" text-anchor="end">${y}</text>`).join('')}${[0,10,20,30].map(x=>`<text x="${X(x)}" y="237" text-anchor="middle">${x}°</text>`).join('')}<text x="187" y="256" text-anchor="middle">Temperature. Vertical: revenue in euros</text><path class="k" fill="none" stroke="#e0922f" stroke-width="3.500" clip-path="url(#co)"/>${T.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--ink)"/>`).join('')}${N.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="4.500" fill="none" stroke="var(--redtext)" stroke-width="2.500"/>`).join('')}</svg>
+<div class="regler"><label for="rb">Flexibility: <span class="wb"></span></label><input id="rb" type="range" min="1" max="8" value="1"></div><div class="werte"><span>Error on learned days<br><b class="a"></b></span><span>Error on new days<br><b class="b"></b></span></div><p class="r" style="margin:0"></p>`;const seh=new Set;
+  const mal=()=>{const g=+$('#rb',e).value,z=E[g-1];seh.add(g);$('.wb',e).textContent=g+' of 8';$('.a',e).textContent=z.a.toFixed(0)+' EUR';$('.b',e).textContent=z.b.toFixed(0)+' EUR';
+    let d='';for(let x=1;x<=34;x+=.25)d+=(d?'L':'M')+X(x).toFixed(1)+' '+Math.max(-400,Math.min(700,Y(z.h(x)))).toFixed(1);$('.k',e).setAttribute('d',d);
+    $('.r',e).innerHTML=seh.size<4?'Try several levels and compare both errors.':gut(g)?`<b>That’s it.</b> Several levels are almost equally good here. Then you take the simplest one. Now push further to the right and watch what happens.`:'At which level is the error on new days smallest?';if(seh.size>=4&&gut(g))ok()};
+  $('#rb',e).oninput=mal;mal()}
+};
+
+// ---------- Ansichten ----------
+const app=$('#app');
+const ICON={kurs:'<path d="M4 10h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11h1.500a3 3 0 0 1 0 6H16M8 3v3M12 3v3"/>',wieder:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',spiel:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',mehr:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>'};
+const tabs=a=>{const n=faellig().length;return `<nav class="tabs" aria-label="Sections">${[['kurs','Course'],['wieder','Review'],['spiel','Playground'],['mehr','Me']].map(([k,t])=>`<a href="#${k}" ${k===a?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${t}${k==='wieder'&&n?`<i>${n}</i>`:''}</a>`).join('')}</nav>`};
+const warnung=()=>speicherOk?'':'<div class="box nein"><b>Your progress is not being saved</b><p>This browser gives the page no storage. Open it in a normal Chrome tab, not in a preview or incognito tab.</p></div>';
+const weiterBei=()=>{const p=SCHRITT[S.pos.id];if(p&&!st(p.id).fertig)return p;const a=p?SCHRITTE.indexOf(p):-1;return SCHRITTE.slice(a+1).find(s=>!st(s.id).fertig)||SCHRITTE.find(s=>!st(s.id).fertig)};
+
+const SEITE={
+kurs(){const w=weiterBei(),neu=!Object.values(S.schritte).some(x=>x.fertig),n=faellig().length;
+  app.innerHTML=`<main><header class="start"><div class="markise"></div><div class="weg"><h1>Nunchi <span lang="ko">눈치</span></h1><p>You can read a room. Now learn Python and machine learning, and read next week.</p>${warnung()}
+${w?`<a class="knopf haupt weiterkarte" href="#s-${w.id}"><span><small>${neu?'Start with':'Continue with'}</small>${esc(w.titel)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`:'<div class="box gut"><b>All done</b><p>The next chapter is on its way. Until then, keep your questions fresh under “Review”.</p></div>'}
+${n?`<p style="margin:14px 0 0"><a href="#wieder">${mehrzahl(n,'question is','questions are')} ready for review</a></p>`:''}</div></header>
+<div class="weg">${heuteKarte()}${KAPITEL.map(k=>{const f=k.schritte.filter(s=>st(s.id).fertig).length,o=k.schritte.find(s=>!st(s.id).fertig)||k.schritte[0];return `<a class="regal" style="color:inherit;text-decoration:none" href="#s-${o.id}"><div class="txt"><h2>${esc(k.titel)}</h2><span class="klein">${f} of ${k.schritte.length}</span></div><p class="klein">${esc(k.ziel)} Takes ${k.dauer}.</p>${(k.teile||[null]).map((t,ti)=>`${t?`<p class="teilname">${t[0]} <i lang="ko">${t[1]}</i></p>`:''}<div class="tassen" aria-hidden="true">${k.schritte.filter(s=>s.teil===ti).map(s=>`<svg viewBox="0 0 34 40" class="${st(s.id).fertig?'voll':s===w?'jetzt':''}"><path class="dampf" d="M11 13c-3-3 3-4 0-8M18 13c-3-3 3-4 0-8"/><path d="M4 18h20v9a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9z"/><path d="M24 21h2.500a4.500 4.500 0 0 1 0 9H23" fill="none"/></svg>`).join('')}</div>`).join('')}</a>`}).join('')}
+<h2>Coming up</h2><p class="klein">New chapters arrive one by one. Each starts with a warm-up picked from the questions you find hardest.</p>${PLAN.map(t=>`<h3 class="teil">${t.teil} <i lang="ko">${t.ko}</i></h3><ol class="plan">${t.kapitel.map(([n,a,b])=>`<li><b>${n}</b><span><strong>${a}</strong><br><span class="klein">${b}</span></span></li>`).join('')}</ol>`).join('')}</div></main>${tabs('kurs')}`},
+
+wieder(){const f=faellig(),alle=Object.keys(S.karten).filter(i=>KARTE[i]);
+  app.innerHTML=`<main class="weg seite"><h1>Review <span lang="ko">복습</span></h1><div class="hier"></div></main>${tabs('wieder')}`;const z=$('.hier');
+  const start=ids=>{z.innerHTML='';runde(z,ids,()=>{const t=$('.tabs');t.outerHTML=tabs('wieder')})};
+  if(f.length){z.innerHTML=`<p>${mehrzahl(f.length,'question is','questions are')} due today. What you know comes back less and less often. What wobbles comes back tomorrow.</p>`;const b=z.appendChild(bau(`<button class="haupt" style="width:100%">Start round</button>`));b.onclick=()=>start(mische(f.slice(0,12)))}
+  else if(alle.length){const n=Math.min(...alle.map(i=>S.karten[i].faellig)),t=Math.round((new Date(n).setHours(12)-new Date().setHours(12))/TAG);z.innerHTML=`<div class="box gut"><b>Everything is reviewed for today</b><p>The next question comes ${t<=1?'tomorrow':'in '+t+' days'}. The gap is part of the method: you learn most just before you forget.</p></div>`;
+    const b=z.appendChild(bau('<button>Practise anyway</button>'));b.onclick=()=>start(mische(alle).slice(0,6))}
+  else z.innerHTML='<div class="box"><b>Nothing to review yet</b><p>As soon as you answer questions in the course, they land here and return after 1, 3, 7, 16, 35 and 90 days.</p></div><a class="knopf haupt" href="#kurs">To the course</a>'},
+
+spiel(){app.innerHTML=`<main class="weg seite"><h1>Playground</h1><p>Try anything you like here. Your code is saved. <code>cafe.csv</code> is ready to use, your own file is <code>sales.csv</code>.</p>${warnung()}<div class="hier"></div></main>${tabs('spiel')}`;
+  editor($('.hier'),{id:'spielplatz',zeitlupe:1,csv:1,start:`# How much matcha do we need per week?
+lattes_per_day = [35, 30, 42, 55, 90, 80]
+grams = 3
+
+kilos = sum(lattes_per_day) * grams / 1000
+print(f"{kilos:.2f} kg of matcha")`})},
+
+mehr(){const tage=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return[d,S.tage[datum(+d)]||0]}),mx=Math.max(600,...tage.map(t=>t[1])),ges=Object.values(S.tage).reduce((a,b)=>a+b,0);
+  app.innerHTML=`<main class="weg seite"><h1>Me</h1>${warnung()}${tablett()}
+<h2>Learning time</h2><p>${min(ges)} in total on ${mehrzahl(Object.values(S.tage).filter(s=>s>0).length,'day','days')}. It only counts while you are really doing something.</p><div class="woche" role="img" aria-label="Learning time, last 14 days">${tage.map(([d,s])=>`<div>${s>=60?Math.round(s/60):''}<i style="height:${s/mx*68}%"></i>${d.getDate()}</div>`).join('')}</div><p class="klein">Minutes per day, last 14 days</p>
+<table class="zeit">${KAPITEL.map(k=>`<tr><td>${esc(k.titel)}</td><td>${min(k.schritte.reduce((a,s)=>a+(st(s.id).s||0),0))}</td></tr>`).join('')}</table>
+<h2>Notebook <i lang="ko">노트</i></h2><p>Fills up with every step you finish.</p><input type="search" id="suche" placeholder="Search, e.g. list or 함수" aria-label="Search the notebook"><div class="hefte" style="margin-top:12px"></div>
+<h2>Backup</h2><p>Your progress lives only in this browser. A backup takes it to another device. Loading merges both, so nothing gets lost.</p><div class="reihe"><button class="b-sich">Save backup</button><label class="knopf">Load backup<input type="file" accept=".json,application/json" hidden></label></div><p class="klein sinfo" role="status" style="margin-top:10px"></p>
+<h2>Start over</h2><p>Deletes progress, code, notes, stamps and your sales file in this browser.</p><button class="b-weg">Delete everything</button></main>${tabs('mehr')}`;
+  const hefte=()=>{const q=$('#suche').value.toLowerCase(),m=SCHRITTE.filter(s=>s.merk&&st(s.id).fertig),t=m.filter(s=>s.merk.join(' ').replace(/<[^>]+>/g,'').toLowerCase().includes(q));$('.hefte').innerHTML=t.map(s=>`<div class="merk"><h3>${s.merk[0]}</h3>${s.merk[1]}<br><a class="klein" href="#s-${s.id}">Go to step</a></div>`).join('')||`<p class="klein">${m.length?'Nothing found.':'Still empty.'}</p>`};hefte();$('#suche').oninput=hefte;
+  $('.b-sich').onclick=async()=>{const n=`nunchi-backup-${datum()}.json`,f=new File([JSON.stringify(S)],n,{type:'application/json'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;document.body.append(a);a.click();a.remove();$('.sinfo').textContent='Saved as '+n};
+  $('main input[type=file]').onchange=async ev=>{try{const x=JSON.parse(await ev.target.files[0].text());if(x.v!==1||typeof x.schritte!=='object')throw 0;S=vereine(S,x);sichere();SEITE.mehr();$('.sinfo').textContent='Backup loaded and merged.'}catch{$('.sinfo').textContent='This is not a valid backup.'}};
+  spielKnoepfe();
+  let s;$('.b-weg').onclick=ev=>{const k=ev.currentTarget;if(!s){s=1;k.textContent='Really delete everything?';k.classList.add('haupt');setTimeout(()=>{s=0;k.textContent='Delete everything';k.classList.remove('haupt')},4000);return}S=LEER();sichere();location.hash='#kurs'}}
+};
+function schritt(s){
+  const k=s.kap,vor=k.schritte[s.i-1],nach=k.schritte[s.i+1],folge=nach||(KAPITEL[KAPITEL.indexOf(k)+1]?.schritte[0]);S.pos={id:s.id,t:Date.now()};sichere();jetzt=s.id;const n=S.notiz[s.id]||{};
+  app.innerHTML=`<div class="leiste"><div class="weg"><a href="#kurs" aria-label="Back to overview"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><b>${esc(k.teile?k.teile[s.teil][0]:k.titel)}</b><span>${s.i+1}/${k.schritte.length}</span></div><div class="punkte">${k.schritte.filter(x=>x.teil===s.teil).map(x=>`<a href="#s-${x.id}" class="${st(x.id).fertig?'voll':''}" ${x===s?'aria-current="step"':''} aria-label="${esc(x.titel)}"></a>`).join('')}</div></div>
+<main><article class="weg"><h2 tabindex="-1" style="outline:0">${esc(s.titel)}</h2>${warnung()}<div class="t">${s.html}${s.ko?`<details class="tief kr" lang="ko" ${S.spiel.ko?'open':''}><summary>한국어 설명</summary>${s.ko}</details>`:''}</div><div class="hier"></div><div class="n">${s.nach||''}</div>
+<details class="tief frag" ${n.unklar||n.text?'open':''}><summary>Note or question about this step</summary><label for="notiz" class="klein">Just for you, in English or 한국어. Saved in this browser.</label><textarea id="notiz" class="notiz">${esc(n.text||'')}</textarea><button class="b-unklar" aria-pressed="${!!n.unklar}" style="margin-bottom:12px"></button></details></article></main>
+<div class="fuss"><div class="weg">${vor?`<a class="knopf" href="#s-${vor.id}">Back</a>`:''}<button class="w"></button></div></div>`;
+  const w=$('.w'),mal=()=>{const f=st(s.id).fertig||(s.art==='text'&&!s.widget);w.className='w '+(f?'haupt':'spring');w.textContent=!folge?'To the overview':f?(nach?'Next':'Next chapter'):'Do this later'};mal();
+  const ok=()=>{fertig(s.id);mal();$('.punkte a[aria-current]')?.classList.add('voll')};
+  ART[s.art]($('.hier'),s,ok);
+  $$('.t pre,.n pre').forEach(p=>p.innerHTML=farbe(p.textContent));
+  const kr=$('.kr');if(kr)kr.ontoggle=()=>{S.spiel.ko=kr.open;sichere()};
+  w.onclick=()=>{if(s.art==='text'&&!s.widget)ok();location.hash=folge?'#s-'+folge.id:'#kurs'};
+  const u=$('.b-unklar'),mu=()=>{const a=S.notiz[s.id]?.unklar;u.textContent=a?'Marked as unclear':'Mark as unclear';u.setAttribute('aria-pressed',!!a);u.classList.toggle('haupt',!!a)};mu();u.onclick=()=>{setz('notiz',s.id,{unklar:!S.notiz[s.id]?.unklar});mu()};
+  $('#notiz').oninput=e=>setz('notiz',s.id,{text:e.target.value})}
+
+function zeige(){if(Py.job)Py.stopp();document.body.classList.remove('tippt');jetzt=null;const h=location.hash.slice(1),s=h.startsWith('s-')&&SCHRITT[h.slice(2)];
+  if(s)schritt(s);else(Object.hasOwn(SEITE,h)?SEITE[h]:SEITE.kurs)();scrollTo(0,0);if(s)$('h2').focus({preventScroll:true})}
+addEventListener('hashchange',()=>{$('.fund')?.remove();zeige()});zeige();
+</script>
+</body>
+</html>
